@@ -3,177 +3,391 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>shop247is - Cửa hàng Robux</title>
+    <title>VNGGames Shop - Roblox VN</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
-        body { background: #f5f5f7; min-height: 100vh; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+        body { background: #f8f9fa; min-height: 100vh; padding-bottom: 90px; }
         
-        .snow {
+        /* Header */
+        .header-top {
+            background: #fff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 22px; font-weight: 800; color: #f57c00; }
+        .logo span { color: #333; }
+        .header-icons { display: flex; gap: 20px; align-items: center; }
+        .header-icons span { font-size: 22px; cursor: pointer; }
+        
+        /* Search */
+        .search-bar {
+            margin: 16px 20px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #eee;
+        }
+        .search-bar input { border: none; outline: none; flex: 1; font-size: 15px; color: #666; }
+        
+        /* Tabs */
+        .tabs { display: flex; padding: 0 20px; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab { padding: 10px 18px; border-radius: 6px; font-size: 14px; cursor: pointer; border: 1px solid #ddd; background: #fff; }
+        .tab.active { background: #ff6a00; color: white; border-color: #ff6a00; }
+        
+        /* Banner */
+        .banner {
+            margin: 0 20px 20px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: white;
+        }
+        .banner-icon { width: 60px; height: 60px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: #ff6a00; font-weight: bold; }
+        .banner-text h2 { font-size: 20px; margin-bottom: 4px; }
+        .banner-text p { font-size: 13px; opacity: 0.8; }
+        
+        /* Nhập tên tài khoản */
+        .input-section { margin: 0 20px 24px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+        .input-section h3 { font-size: 16px; margin-bottom: 12px; color: #333; }
+        .input-section a { font-size: 13px; color: #ff6a00; text-decoration: none; display: inline-block; margin-bottom: 12px; }
+        .input-section input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+        .btn-confirm {
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px;
+            background: linear-gradient(90deg, #ff6a00, #e65100);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Gói sản phẩm */
+        .section-title { padding: 0 20px 12px; font-size: 17px; font-weight: 600; color: #333; }
+        .packages { padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 30px; }
+        .package-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+        }
+        .package-card.selected { border-color: #ff6a00; box-shadow: 0 0 0 2px rgba(255,106,0,0.2); }
+        .package-card:hover { transform: translateY(-2px); }
+        .card-img { height: 90px; background: linear-gradient(135deg, #2c2c54, #474787); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #ffd700; font-weight: bold; position: relative; overflow: hidden; }
+        .card-img span { background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 20px; font-size: 14px; position: absolute; top: 8px; right: 8px; }
+        .card-info { padding: 12px; }
+        .card-name { font-size: 14px; color: #333; margin-bottom: 6px; }
+        .card-price { font-size: 17px; font-weight: bold; color: #ff6a00; display: flex; justify-content: space-between; align-items: center; }
+        .add-btn {
+            width: 32px;
+            height: 32px;
+            background: #ff6a00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Thanh toán QR Modal */
+        .modal {
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .snow span {
-            position: absolute;
-            top: -10px;
-            font-size: 16px;
-            animation: fall linear infinite;
-        }
-        @keyframes fall {
-            0% { transform: translateY(-10px) rotate(0deg); }
-            100% { transform: translateY(100vh) rotate(360deg); }
-        }
-        
-        header {
-            background: linear-gradient(135deg, #ff6a00, #ee0979);
-            color: white;
-            padding: 16px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .logo { font-size: 20px; font-weight: bold; }
-        
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
             padding: 20px;
-            position: relative;
-            z-index: 10;
         }
-        
-        .shop-intro {
+        .modal.active { display: flex; }
+        .modal-content {
             background: white;
             border-radius: 16px;
+            width: 100%;
+            max-width: 380px;
             padding: 24px;
             text-align: center;
-            margin-bottom: 24px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
-        .shop-icon {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, #ff6a00, #ee0979);
+        .modal-close { text-align: right; font-size: 22px; cursor: pointer; color: #999; margin-top: -10px; margin-right: -10px; }
+        .qr-container { margin: 20px 0; }
+        .qr-box {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+        }
+        .qr-info { margin-top: 16px; line-height: 1.8; }
+        .qr-info p { font-size: 15px; color: #333; }
+        .qr-info strong { font-size: 20px; color: #ff6a00; }
+        .btn-close {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #eee;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        
+        /* Thanh giỏ hàng cố định */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+            z-index: 100;
+        }
+        .cart-left { display: flex; align-items: center; gap: 12px; }
+        .cart-icon {
+            width: 42px;
+            height: 42px;
+            background: #ff6a00;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: red;
+            color: white;
+            font-size: 11px;
+            min-width: 18px;
+            height: 18px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
-            color: white;
             font-weight: bold;
-            margin: 0 auto 12px;
         }
-        .shop-name { font-size: 20px; font-weight: bold; margin-bottom: 4px; }
-        .shop-domain { color: #ff6a00; font-size: 14px; margin-bottom: 8px; }
-        .shop-desc { color: #86868b; font-size: 14px; }
-        
-        .section-title { font-size: 18px; font-weight: 600; margin: 24px 0 16px; }
-        
-        .product-card {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .product-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .product-name { font-size: 16px; font-weight: 600; }
-        .product-price { font-size: 18px; font-weight: bold; color: #ff6a00; }
-        
-        .btn {
-            width: 100%;
-            padding: 12px;
-            border-radius: 10px;
+        .cart-total { font-size: 15px; }
+        .cart-total strong { font-size: 18px; color: #333; }
+        .btn-continue {
+            padding: 10px 24px;
+            background: #ccc;
+            color: #666;
             border: none;
+            border-radius: 6px;
             font-size: 15px;
-            font-weight: 600;
-            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            cursor: not-allowed;
+        }
+        .btn-continue.active {
+            background: linear-gradient(90deg, #ff6a00, #e65100);
             color: white;
             cursor: pointer;
-        }
-        
-        .info-card {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            line-height: 1.8;
-            margin-top: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
     </style>
 </head>
 <body>
-    <div class="snow" id="snow-container"></div>
 
-    <header>
-        <div class="logo">🛒 shop247is</div>
-    </header>
-
-    <div class="container">
-        <div class="shop-intro">
-            <div class="shop-icon">R</div>
-            <div class="shop-name">🧧 Cửa hàng Robux 24/7 🧧</div>
-            <div class="shop-domain">🌐 shop247is.github.io</div>
-            <div class="shop-desc">❄️ Tết Sum Vầy • Nhanh • An toàn • Giá tốt</div>
-        </div>
-        
-        <h3 class="section-title">📦 Chọn gói Robux</h3>
-        
-        <div class="product-card">
-            <div class="product-top">
-                <div class="product-name">🎮 80 Robux</div>
-                <div class="product-price">14.000đ</div>
-            </div>
-            <button class="btn">Mua ngay</button>
-        </div>
-        
-        <div class="product-card">
-            <div class="product-top">
-                <div class="product-name">🎮 170 Robux</div>
-                <div class="product-price">28.000đ</div>
-            </div>
-            <button class="btn">Mua ngay</button>
-        </div>
-        
-        <div class="product-card">
-            <div class="product-top">
-                <div class="product-name">🎮 950 Robux</div>
-                <div class="product-price">140.000đ</div>
-            </div>
-            <button class="btn">Mua ngay</button>
-        </div>
-
-        <div class="info-card">
-            <strong>💳 Thanh toán Momo:</strong><br>
-            ✅ Người nhận: NGUYEN HOANG DUY<br>
-            ✅ Số điện thoại: PSP2625713100000229<br>
-            ✅ Nội dung: ROBUX + Tên tài khoản
+    <!-- Header -->
+    <div class="header-top">
+        <div class="logo">VNG<span>GAMES</span> Shop</div>
+        <div class="header-icons">
+            <span>☰</span>
+            <span>🌐 VN</span>
         </div>
     </div>
 
+    <!-- Search -->
+    <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" placeholder="Roblox VN" value="Roblox VN">
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active">ZingCard</div>
+        <div class="tab">ZaloPay / VietQR / ATM / Credit Card</div>
+        <div class="tab">Nạp Offline Tại Cửa Hàng</div>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="banner-icon">R</div>
+        <div class="banner-text">
+            <h2>Roblox VN</h2>
+            <p>Nạp Robux an toàn • Nhanh chóng</p>
+        </div>
+    </div>
+
+    <!-- Nhập tên tài khoản -->
+    <div class="input-section">
+        <h3>1. Đăng nhập bằng tên tài khoản (username)</h3>
+        <a href="#">Hướng dẫn tìm ID</a>
+        <input type="text" id="username" placeholder="Tên tài khoản Roblox của bạn">
+        <button class="btn-confirm" onclick="checkUsername()">Xác nhận</button>
+    </div>
+
+    <!-- Gói sản phẩm -->
+    <div class="section-title">Chọn gói Robux</div>
+    <div class="packages" id="packages">
+        <!-- Các gói sẽ được tạo bằng JavaScript -->
+    </div>
+
+    <!-- Thanh toán QR Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3>Thanh toán qua VietQR / ZaloPay</h3>
+            <div class="qr-container">
+                <div class="qr-box">📷 QR của bạn</div>
+            </div>
+            <div class="qr-info">
+                <p><strong id="modalAmount">0đ</strong></p>
+                <p>VNGGames Shop</p>
+                <p>Mã hết hạn: <span id="expiryTime"></span></p>
+            </div>
+            <button class="btn-close" onclick="closeModal()">Đóng</button>
+        </div>
+    </div>
+
+    <!-- Thanh giỏ hàng cố định dưới -->
+    <div class="cart-bar">
+        <div class="cart-left">
+            <div class="cart-icon">
+                🛒
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+            <div class="cart-total">
+                Tổng tiền<br>
+                <strong id="totalPrice">0 VND</strong>
+            </div>
+        </div>
+        <button class="btn-continue" id="btnContinue" onclick="openPaymentModal()">Tiếp tục &gt;</button>
+    </div>
+
     <script>
-        function createSnowflake() {
-            const container = document.getElementById('snow-container');
-            const s = document.createElement('span');
-            s.innerHTML = '❄';
-            s.style.left = Math.random() * 100 + '%';
-            s.style.fontSize = (Math.random() * 10 + 10) + 'px';
-            s.style.animationDuration = (Math.random() * 5 + 5) + 's';
-            container.appendChild(s);
-            setTimeout(function() {
-                s.remove();
-            }, 10000);
+        // Dữ liệu các gói Robux
+        const packages = [
+            { id: 1, name: 'Gói 40 Robux', robux: '40', price: 14000, image: '🎮' },
+            { id: 2, name: 'Gói 80 Robux', robux: '80', price: 28000, image: '🎮' },
+            { id: 3, name: 'Gói 500 Robux', robux: '400 + 100', price: 140000, image: '🎁' },
+            { id: 4, name: 'Gói 1000 Robux', robux: '800 + 200', price: 280000, image: '🎁' },
+            { id: 5, name: 'Gói 2000 Robux', robux: '1,700 + 300', price: 560000, image: '🎁' },
+            { id: 6, name: 'Gói 5250 Robux', robux: '4,500 + 750', price: 1400000, image: '🎁' }
+        ];
+
+        let cart = [];
+        let usernameEntered = false;
+
+        // Hiển thị các gói
+        function renderPackages() {
+            const container = document.getElementById('packages');
+            container.innerHTML = '';
+            
+            packages.forEach(pkg => {
+                const inCart = cart.find(item => item.id === pkg.id);
+                container.innerHTML += `
+                    <div class="package-card ${inCart ? 'selected' : ''}" onclick="togglePackage(${pkg.id})">
+                        <div class="card-img">
+                            ${pkg.image}
+                            <span>${pkg.robux}</span>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-name">${pkg.name}</div>
+                            <div class="card-price">
+                                ${formatMoney(pkg.price)}đ
+                                <button class="add-btn" onclick="event.stopPropagation(); togglePackage(${pkg.id})">
+                                    ${inCart ? '✓' : '+'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
         }
-        setInterval(createSnowflake, 300);
-    </script>
-</body>
-</html>
+
+        // Thêm/Bỏ gói vào giỏ
+        function togglePackage(id) {
+            if (!usernameEntered) {
+                alert('Vui lòng nhập tên tài khoản và nhấn Xác nhận trước!');
+                document.getElementById('username').focus();
+                return;
+            }
+            
+            const pkg = packages.find(p => p.id === id);
+            const index = cart.findIndex(item => item.id === id);
+            
+            if (index > -1) {
+                cart.splice(index, 1);
+            } else {
+                cart = []; // Chỉ cho phép chọn 1 gói
+                cart.push(pkg);
+            }
+            
+            updateCart();
+            renderPackages();
+        }
+
+        // Cập nhật giỏ hàng
+        function updateCart() {
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cartCount').textContent = cart.length;
+            document.getElementById('totalPrice').textContent = formatMoney(total) + ' VND';
+            
+            const btnContinue = document.getElementById('btnContinue');
+            if (cart.length > 0) {
+                btnContinue.classList.add('active');
+                btnContinue.disabled = false;
+            } else {
+                btnContinue.classList.remove('active');
+                btnContinue.disabled = true;
+            }
+        }
+
+        // Kiểm tra tên tài khoản
+        function checkUsername() {
+            const username = document.getElementById('username').value.trim();
+            if (username.length < 2) {
+                alert('Vui lòng nhập tên tài khoản hợp lệ!');
+                return;
+            }
