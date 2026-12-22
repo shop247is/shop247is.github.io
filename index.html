@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shop247is.robux.vng - Cửa hàng Robux</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #f5f5f7; color: #1d1d1f; min-height: 100vh; padding-bottom: 40px; }
+        header { background: linear-gradient(135deg, #ff6a00, #ee0979); color: white; padding: 16px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-top { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 800; }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; }
+        .shop-intro { background: white; border-radius: 16px; padding: 24px; margin-bottom: 24px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+        .shop-icon { width: 64px; height: 64px; background: linear-gradient(135deg, #ff6a00, #ee0979); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white; font-weight: bold; margin: 0 auto 12px; }
+        .shop-name { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .shop-domain { color: #ff6a00; font-size: 14px; margin-bottom: 8px; }
+        .shop-desc { color: #86868b; font-size: 14px; }
+        .section-title { font-size: 18px; font-weight: 600; margin: 24px 0 16px; }
+        .product-grid { display: grid; gap: 12px; }
+        .product-card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+        .product-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .product-name { font-size: 16px; font-weight: 600; }
+        .product-price { font-size: 18px; font-weight: 800; color: #ff6a00; }
+        .btn { width: 100%; padding: 12px; border-radius: 10px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+        .btn:active { opacity: 0.85; }
+        .btn-primary { background: linear-gradient(135deg, #ff6a00, #ee0979); color: white; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 20px; width: 100%; max-width: 400px; padding: 24px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .close-btn { position: absolute; top: 16px; right: 16px; font-size: 22px; color: #86868b; cursor: pointer; border: none; background: none; }
+        .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; text-align: center; }
+        .qr-container { text-align: center; margin: 20px 0; }
+        .qr-code { width: 220px; height: 220px; background: #f5f5f7; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; overflow: hidden; border: 2px dashed #ddd; }
+        .qr-code img { width: 100%; height: 100%; object-fit: contain; }
+        .qr-placeholder { color: #86868b; font-size: 14px; text-align: center; padding: 20px; }
+        .qr-hint { font-size: 14px; color: #86868b; margin-bottom: 8px; }
+        .amount { font-size: 24px; font-weight: 800; color: #ff6a00; margin: 8px 0; }
+        .note-box { background: #fff3e8; border-radius: 10px; padding: 16px; font-size: 13px; color: #995300; line-height: 1.8; margin-top: 16px; }
+        .input-group { margin-bottom: 16px; }
+        .input-label { font-size: 14px; font-weight: 500; margin-bottom: 6px; display: block; }
+        .input-field { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 15px; outline: none; }
+        .input-field:focus { border-color: #ff6a00; }
+        .cart-summary { background: #fff9f5; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+        .cart-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 15px; }
+        .info-card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); font-size: 14px; line-height: 2; }
+        .footer { text-align: center; padding: 30px 20px 10px; font-size: 12px; color: #86868b; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo">🛒 shop247is</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="shop-intro">
+            <div class="shop-icon">R</div>
+            <div class="shop-name">Cửa hàng Robux 24/7</div>
+            <div class="shop-domain">🌐 shop247is.github.io</div>
+            <div class="shop-desc">⚡ Nạp nhanh • An toàn • Giá tốt Đà Nẵng</div>
+        </div>
+
+        <h3 class="section-title">📦 Chọn gói Robux</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-top">
+                    <div class="product-name">🎮 40 Robux</div>
+                    <div class="product-price">14.000đ</div>
+                </div>
+                <button class="btn btn-primary" onclick="addToCart('40 Robux', 14000)">Mua ngay</button>
+            </div>
+            <div class="product-card">
+                <div class="product-top">
+                    <div class="product-name">🎮 80 Robux</div>
+                    <div class="product-price">28.000đ</div>
+                </div>
+                <button class="btn btn-primary" onclick="addToCart('80 Robux', 28000)">Mua ngay</button>
+            </div>
+            <div class="product-card">
+                <div class="product-top">
+                    <div class="product-name">🎮 400 Robux</div>
+                    <div class="product-price">140.000đ</div>
+                </div>
+                <button class="btn btn-primary" onclick="addToCart('400 Robux', 140000)">Mua ngay</button>
+            </div>
+            <div class="product-card">
+                <div class="product-top">
+                    <div class="product-name">🎮 1.700 Robux</div>
+                    <div class="product-price">560.000đ</div>
+                </div>
+                <button class="btn btn-primary" onclick="addToCart('1.700 Robux', 560000)">Mua ngay</button>
+            </div>
+        </div>
+
+        <h3 class="section-title">📞 Thông tin thanh toán</h3>
+        <div class="info-card">
+            ✅ Người nhận: <b>NGUYEN HOANG DUY</b><br>
+            ✅ Ví: <b>Momo</b><br>
+            ✅ Số tài khoản: <b>PSP2625713100000229</b><br>
+            ✅ Hoạt động: <b>24/7</b>
+        </div>
+    </div>
+
+    <!-- Modal Nhập thông tin -->
+    <div class="modal" id="accountModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('accountModal')">&times;</button>
+            <h2 class="modal-title">🔑 Thông tin tài khoản</h2>
+            <div class="cart-summary">
+                <div class="cart-row">Sản phẩm: <span id="modal-product"></span></div>
+                <div class="cart-row">Thành tiền: <span id="modal-price"></span></div>
+            </div>
+            <div class="input-group">
+                <label class="input-label">Tên tài khoản Roblox:</label>
+                <input type="text" class="input-field" id="username" placeholder="Nhập tên tài khoản của bạn">
+            </div>
+            <button class="btn btn-primary" onclick="goToPayment()">Tiếp tục thanh toán →</button>
+        </div>
+    </div>
+
+    <!-- Modal Thanh toán -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('paymentModal')">&times;</button>
+            <h2 class="modal-title">💳 Thanh toán qua Momo</h2>
+            <div class="qr-container">
+                <div class="qr-code">
+                    <div class="qr-placeholder">
+                        📷<br>
+                        <b>Thêm link ảnh QR của bạn vào đây sau nhé!</b>
+                    </div>
+                </div>
+                <div class="amount" id="pay-amount">0đ</div>
+                <div class="qr-hint">Nội dung chuyển khoản:</div>
+                <div style="font-weight:bold; color:#ff6a00; margin-bottom:8px;" id="pay-content">ROBUX + Tên tài khoản</div>
+            </div>
+            <div class="note-box">
+                ⚠️ <b>Hướng dẫn thanh toán:</b><br>
+                ✅ Người nhận: <b>NGUYEN HOANG DUY</b><br>
+                ✅ Ví Momo: <b>PSP2625713100000229</b><br>
+                ✅ Nội dung: <b id="pay-content-2">ROBUUX [tên tài khoản]</b><br>
+                ✅ Chuyển đúng số tiền hiển thị ở trên<br>
+                ✅ Ghi đúng nội dung → duyệt trong 5-15 phút
+            </div>
+            <button class="btn btn-primary" style="margin-top:20px;" onclick="closeModal('paymentModal')">✅ Đã thanh toán</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 shop247is.github.io — Tất cả quyền được bảo lưu
+    </div>
+
+    <script>
+        let currentProduct = '';
+        let currentPrice = 0;
+
+        function addToCart(name, price) {
+            currentProduct = name;
+            currentPrice = price;
+            document.getElementById('modal-product').textContent = name;
+            document.getElementById('modal-price').textContent = formatMoney(price) + 'đ';
+            document.getElementById('accountModal').classList.add('active');
+        }
+
+        function goToPayment() {
+            const username = document.getElementById('username').value.trim();
+            if (!username) { alert('⚠️ Vui lòng nhập tên tài khoản Roblox!'); return; }
+            closeModal('accountModal');
+            document.getElementById('pay-amount').textContent = formatMoney(currentPrice) + 'đ';
+            document.getElementById('pay-content').textContent = 'ROBUX ' + username;
+            document.getElementById('pay-content-2').textContent = 'ROBUX ' + username;
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function formatMoney(n) {
+            return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+    </script>
+</body>
+</html>
