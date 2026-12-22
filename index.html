@@ -33,7 +33,7 @@
             gap: 10px;
             border: 1px solid #eee;
         }
-        .search-bar input { border: none; outline: none; flex: 1; font-size: 15px; color: #666; }
+        .search-bar input { border: none; outline: none; flex: 1; font-size: 15px; color: #666; background: transparent; }
         
         .tabs { display: flex; padding: 0 20px; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
         .tab { padding: 10px 18px; border-radius: 6px; font-size: 14px; cursor: pointer; border: 1px solid #ddd; background: #fff; }
@@ -85,7 +85,7 @@
             overflow: hidden;
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s;
             border: 2px solid transparent;
         }
         .package-card.selected { border-color: #ff6a00; }
@@ -126,29 +126,29 @@
             background: white;
             border-radius: 16px;
             width: 100%;
-            max-width: 380px;
+            max-width: 360px;
             padding: 24px;
             text-align: center;
         }
         .modal-close { text-align: right; font-size: 28px; cursor: pointer; color: #999; margin-top: -10px; margin-right: -10px; }
         .qr-container { margin: 20px 0; }
         .qr-box {
-            width: 220px;
-            height: 220px;
+            width: 200px;
+            height: 200px;
             margin: 0 auto;
             background: #f5f5f5;
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 14px;
             color: #666;
         }
         .qr-info { margin-top: 16px; line-height: 1.8; }
         .qr-info strong { font-size: 22px; color: #ff6a00; }
         .btn-close {
             margin-top: 20px;
-            padding: 12px 30px;
+            padding: 10px 28px;
             background: #eee;
             border: none;
             border-radius: 6px;
@@ -231,4 +231,149 @@
 
     <div class="tabs">
         <div class="tab active" onclick="switchTab(this)">ZingCard</div>
-        <
+        <div class="tab" onclick="switchTab(this)">ZaloPay / VietQR / ATM / Credit Card</div>
+        <div class="tab" onclick="switchTab(this)">Nạp Offline Tại Cửa Hàng</div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-icon">R</div>
+        <div class="banner-text">
+            <h2>Roblox VN</h2>
+            <p>Nạp Robux an toàn • Nhanh chóng</p>
+        </div>
+    </div>
+
+    <div class="input-section">
+        <h3>1. Đăng nhập bằng tên tài khoản (username)</h3>
+        <a href="#">Hướng dẫn tìm ID</a>
+        <input type="text" id="username" placeholder="Nhập tên tài khoản Roblox">
+        <button class="btn-confirm" onclick="checkUsername()">Xác nhận</button>
+    </div>
+
+    <div class="section-title">Chọn gói Robux</div>
+    <div class="packages" id="packages"></div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3>Thanh toán qua VietQR / ZaloPay</h3>
+            <div class="qr-container">
+                <div class="qr-box">📷 QR Code<br>Thanh toán</div>
+            </div>
+            <div class="qr-info">
+                <p><strong id="modalAmount">0đ</strong></p>
+                <p>VNGGames Shop</p>
+                <p>Mã hết hạn: <span id="expiryTime"></span></p>
+            </div>
+            <button class="btn-close" onclick="closeModal()">Đóng</button>
+        </div>
+    </div>
+
+    <div class="cart-bar">
+        <div class="cart-left">
+            <div class="cart-icon">
+                🛒
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+            <div class="cart-total">
+                Tổng tiền<br>
+                <strong id="totalPrice">0 VND</strong>
+            </div>
+        </div>
+        <button class="btn-continue" id="btnContinue" onclick="openPaymentModal()">Tiếp tục &gt;</button>
+    </div>
+
+    <script>
+        const packages = [
+            { id: 1, name: 'Gói 40 Robux', robux: '40', price: 14000 },
+            { id: 2, name: 'Gói 80 Robux', robux: '80', price: 28000 },
+            { id: 3, name: 'Gói 500 Robux', robux: '400+100', price: 140000 },
+            { id: 4, name: 'Gói 1000 Robux', robux: '800+200', price: 280000 },
+            { id: 5, name: 'Gói 2000 Robux', robux: '1,700+300', price: 560000 },
+            { id: 6, name: 'Gói 5250 Robux', robux: '4,500+750', price: 1400000 }
+        ];
+
+        let cart = [];
+        let usernameEntered = false;
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+        }
+
+        function renderPackages() {
+            const container = document.getElementById('packages');
+            container.innerHTML = '';
+            packages.forEach(pkg => {
+                const inCart = cart.find(item => item.id === pkg.id);
+                container.innerHTML += `
+                    <div class="package-card ${inCart ? 'selected' : ''}" onclick="togglePackage(${pkg.id})">
+                        <div class="card-img">
+                            🎮
+                            <span>${pkg.robux}</span>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-name">${pkg.name}</div>
+                            <div class="card-price">
+                                ${formatMoney(pkg.price)}đ
+                                <button class="add-btn" onclick="event.stopPropagation(); togglePackage(${pkg.id})">
+                                    ${inCart ? '✓' : '+'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function togglePackage(id) {
+            if (!usernameEntered) {
+                alert('⚠️ Vui lòng nhập tên tài khoản và nhấn Xác nhận trước!');
+                document.getElementById('username').focus();
+                return;
+            }
+            const pkg = packages.find(p => p.id === id);
+            const idx = cart.findIndex(i => i.id === id);
+            if (idx > -1) cart.splice(idx, 1);
+            else { cart = []; cart.push(pkg); }
+            updateCart();
+            renderPackages();
+        }
+
+        function updateCart() {
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cartCount').textContent = cart.length;
+            document.getElementById('totalPrice').textContent = formatMoney(total) + ' VND';
+            const btn = document.getElementById('btnContinue');
+            if (cart.length > 0) btn.classList.add('active');
+            else btn.classList.remove('active');
+        }
+
+        function checkUsername() {
+            const val = document.getElementById('username').value.trim();
+            if (val.length < 2) { alert('Vui lòng nhập tên tài khoản hợp lệ!'); return; }
+            usernameEntered = true;
+            alert('✅ Tài khoản: "' + val + '"\\nBây giờ bạn có thể chọn gói Robux!');
+        }
+
+        function openPaymentModal() {
+            if (cart.length === 0) { alert('Vui lòng chọn gói Robux trước!'); return; }
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('modalAmount').textContent = formatMoney(total) + 'đ';
+            const t = new Date(); t.setMinutes(t.getMinutes() + 15);
+            document.getElementById('expiryTime').textContent = t.toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'});
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+        }
+
+        function formatMoney(n) {
+            return n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');
+        }
+
+        renderPackages();
+    </script>
+</body>
+</html>
