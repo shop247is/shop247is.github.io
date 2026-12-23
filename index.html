@@ -5,495 +5,294 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>robuxvng.net - Nạp Roblox VNG</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            min-height: 100vh;
-            max-width: 480px;
-            margin: 0 auto;
-            color: #fff;
-            padding-bottom: 40px;
-        }
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif;}
+        body {background: #0a1629; min-height: 100vh; max-width: 480px; margin: 0 auto; padding: 15px; padding-bottom: 40px;}
 
-        /* ===== HEADER ===== */
-        .header {
-            background: #fff;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: #333;
-        }
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .roblox-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #e2231a, #ff4444);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            font-weight: bold;
-            color: #fff;
-        }
-        .shop-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-        }
-        .shop-domain {
-            font-size: 12px;
-            color: #888;
-        }
-        .lang-switch {
-            font-size: 14px;
-            color: #666;
-            display: flex;
-            gap: 8px;
-        }
-        .lang-active {
-            font-weight: bold;
-            color: #e2231a;
-        }
+        /* ===== BƯỚC 1: TÀI KHOẢN ===== */
+        .card {background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 15px;}
+        .step-title {font-size: 17px; font-weight: bold; color: #222; margin-bottom: 15px;}
+        
+        .server-row {display: flex; gap: 10px; margin-bottom: 15px;}
+        .server-btn {flex: 1; padding: 10px; border-radius: 8px; border: none; font-size: 15px; cursor: pointer;}
+        .server-btn.vng {background: #e83737; color: #fff;}
+        .server-btn.global {background: #f0f4ff; color: #333;}
+        
+        .input-box {position: relative; margin-bottom: 10px;}
+        .input-icon {position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #888;}
+        .input-field {width: 100%; padding: 14px 15px 14px 45px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;}
+        
+        .error-text {color: #e83737; font-size: 14px; margin: 8px 0; display: none;}
+        .btn-primary {width: 100%; padding: 14px; background: linear-gradient(90deg, #e83737, #ff5e3a); color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;}
+        .btn-primary:disabled {background: #ccc; cursor: not-allowed;}
 
-        /* ===== CONTAINER ===== */
-        .container {
-            padding: 20px;
-        }
+        /* ===== BƯỚC 2: GÓI ROBUX ===== */
+        .grid-2 {display: grid; grid-template-columns: 1fr 1fr; gap: 15px;}
+        .package {background: #f9fafc; border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; border: 3px solid transparent; transition: 0.2s;}
+        .package.selected {border-color: #e83737; background: #fff2f2;}
+        .diamond {font-size: 40px; color: #4a80f0; margin-bottom: 10px;}
+        .robux-text {font-size: 18px; font-weight: bold; color: #222; margin-bottom: 5px;}
+        .bonus-text {font-size: 13px; color: #888; margin-bottom: 10px;}
+        .price-text {font-size: 20px; font-weight: bold; color: #e83737; margin-bottom: 12px;}
+        
+        .qty-row {display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; width: 110px; margin: 0 auto;}
+        .qty-btn {width: 36px; height: 36px; background: #eee; border: none; font-size: 18px; cursor: pointer;}
+        .qty-val {width: 38px; text-align: center; font-size: 16px; padding: 5px 0;}
 
-        /* ===== BƯỚC 1: TÊN TÀI KHOẢN ===== */
-        .step-card {
-            background: #fff;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 15px;
-            color: #333;
-        }
-        .step-title {
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: #555;
-        }
-        .input-group {
-            position: relative;
-            margin-bottom: 10px;
-        }
-        .input-field {
-            width: 100%;
-            padding: 12px 12px 12px 45px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-        .input-icon {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 20px;
-        }
-        .server-select {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .server-btn {
-            flex: 1;
-            padding: 8px;
-            border: 1px solid #ddd;
-            background: #fff;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .server-btn.active {
-            background: #e2231a;
-            color: #fff;
-            border-color: #e2231a;
-        }
-        .btn-check-id {
-            width: 100%;
-            background: linear-gradient(90deg, #e2231a, #ff5544);
-            color: #fff;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .btn-check-id:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-        .id-status {
-            font-size: 13px;
-            margin-top: 8px;
-            display: none;
-        }
-        .id-status.success {
-            color: #22aa22;
-            display: block;
-        }
-        .id-status.error {
-            color: #e2231a;
-            display: block;
-        }
+        /* ===== BƯỚC 4: THANH TOÁN ===== */
+        .info-row {display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee; font-size: 15px; color: #444;}
+        .info-row.total {border: none; font-size: 22px; font-weight: bold; color: #e83737; padding-top: 10px;}
+        
+        .pay-title {font-size: 15px; color: #777; margin: 20px 0 10px;}
+        .pay-option {display: flex; align-items: center; gap: 10px; padding: 14px; border: 2px solid #eee; border-radius: 8px; cursor: pointer; background: #f9f9f9;}
+        .pay-option.selected {border-color: #e83737; background: #fff2f2;}
+        .radio-circle {width: 20px; height: 20px; border: 2px solid #ccc; border-radius: 50%; position: relative;}
+        .pay-option.selected .radio-circle::after {content: ''; position: absolute; width: 10px; height: 10px; background: #e83737; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%);}
+        
+        .btn-pay {width: 100%; padding: 15px; background: #ccc; color: #888; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; margin-top: 15px; cursor: not-allowed;}
+        .btn-pay.active {background: linear-gradient(90deg, #e83737, #ff5e3a); color: #fff; cursor: pointer;}
 
-        /* ===== BƯỚC 2: CHỌN GÓI ===== */
-        .packages-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .package-card {
-            background: #f9fafb;
-            border: 2px solid transparent;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .package-card.selected {
-            border-color: #e2231a;
-            background: #fff2f2;
-        }
-        .package-img {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-        .package-robux {
-            font-size: 16px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 4px;
-        }
-        .package-bonus {
-            font-size: 11px;
-            color: #888;
-            margin-bottom: 8px;
-        }
-        .package-price {
-            font-size: 15px;
-            font-weight: bold;
-            color: #e2231a;
-            margin-bottom: 10px;
-        }
-        .qty-control {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        .qty-btn {
-            width: 32px;
-            height: 32px;
-            background: #f0f0f0;
-            border: none;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .qty-input {
-            width: 40px;
-            text-align: center;
-            border: none;
-            font-size: 15px;
-            padding: 4px 0;
-        }
-
-        /* ===== BƯỚC 4: THÔNG TIN THANH TOÁN ===== */
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px dashed #eee;
-            font-size: 14px;
-        }
-        .info-row.total {
-            border-bottom: none;
-            font-size: 18px;
-            font-weight: bold;
-            color: #e2231a;
-            padding-top: 10px;
-        }
-        .payment-methods {
-            margin-top: 15px;
-        }
-        .payment-title {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 10px;
-        }
-        .payment-option {
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            margin-bottom: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .payment-option.selected {
-            border-color: #e2231a;
-            background: #fff2f2;
-        }
-        .payment-radio {
-            width: 18px;
-            height: 18px;
-            border: 2px solid #ddd;
-            border-radius: 50%;
-            position: relative;
-        }
-        .payment-option.selected .payment-radio::after {
-            content: '';
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: #e2231a;
-            border-radius: 50%;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-        .btn-submit {
-            width: 100%;
-            background: #ccc;
-            color: #888;
-            border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            margin-top: 15px;
-            cursor: not-allowed;
-        }
-        .btn-submit.active {
-            background: linear-gradient(90deg, #e2231a, #ff5544);
-            color: #fff;
-            cursor: pointer;
-        }
-        .note-text {
-            font-size: 11px;
-            color: #999;
-            margin-top: 10px;
-            line-height: 1.5;
-        }
-
-        /* ===== MÃ QR THANH TOÁN ===== */
-        .qr-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.85);
-            z-index: 999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .qr-modal.show {
-            display: flex;
-        }
-        .qr-content {
-            background: #fff;
-            border-radius: 16px;
-            padding: 25px;
-            width: 100%;
-            max-width: 360px;
-            text-align: center;
-            color: #333;
-        }
-        .qr-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-        .qr-image {
-            width: 240px;
-            height: 240px;
-            margin: 0 auto 15px;
-            border: 1px solid #eee;
-            border-radius: 8px;
-            padding: 8px;
-            background: #fff;
-        }
-        .qr-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .qr-amount {
-            font-size: 26px;
-            font-weight: 900;
-            color: #e2231a;
-            margin-bottom: 12px;
-        }
-        .qr-instructions {
-            font-size: 14px;
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-        .qr-instructions strong {
-            color: #333;
-        }
-        .btn-close-qr {
-            background: linear-gradient(90deg, #e2231a, #ff5544);
-            color: #fff;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .qr-banks {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 15px;
-        }
-        .qr-banks img {
-            height: 24px;
-        }
+        /* ===== QR MODAL ===== */
+        .modal {position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px;}
+        .modal.show {display: flex;}
+        .modal-content {background: #fff; border-radius: 16px; padding: 25px; width: 100%; max-width: 340px; text-align: center;}
+        .modal-title {font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #222;}
+        .qr-box {width: 240px; height: 240px; margin: 0 auto 15px; border: 1px solid #eee; border-radius: 8px; padding: 10px; background: #fff;}
+        .qr-box img {width: 100%; height: 100%; object-fit: contain;}
+        .amount-show {font-size: 28px; font-weight: bold; color: #e83737; margin-bottom: 15px;}
+        .qr-desc {font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 20px;}
+        .btn-close {background: #e83737; color: #fff; border: none; padding: 12px 30px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;}
     </style>
 </head>
 <body>
 
-<!-- ===== HEADER ===== -->
-<div class="header">
-    <div class="logo-section">
-        <div class="roblox-icon">R</div>
-        <div>
-            <div class="shop-name">Roblox - VNG</div>
-            <div class="shop-domain">robuxvng.net</div>
-        </div>
+<!-- ===== BƯỚC 1: TÀI KHOẢN ===== -->
+<div class="card">
+    <div class="step-title">1. Tra cứu tên tài khoản (username)</div>
+    
+    <div class="server-row">
+        <button class="server-btn vng" id="btnVNG" onclick="switchServer('vng')">🔒 Roblox VNG</button>
+        <button class="server-btn global" id="btnGlobal" onclick="switchServer('global')">🌐 Roblox Quốc tế</button>
     </div>
-    <div class="lang-switch">
-        <span class="lang-active">VI</span>
-        <span>|</span>
-        <span>EN</span>
+    
+    <div class="input-box">
+        <span class="input-icon">👤</span>
+        <input type="text" class="input-field" id="username" placeholder="Nhập tên tài khoản..." oninput="checkUserInput()">
+    </div>
+    
+    <div class="error-text" id="errorMsg">❌ Vui lòng nhập tên tài khoản hợp lệ</div>
+    <button class="btn-primary" id="btnCheckUser" onclick="verifyUser()">Xác nhận tài khoản</button>
+</div>
+
+<!-- ===== BƯỚC 2: CHỌN GÓI ===== -->
+<div class="card">
+    <div class="step-title">2. Chọn gói</div>
+    
+    <div class="grid-2">
+        <!-- Gói 1 -->
+        <div class="package" id="p1" onclick="choosePackage(1, 800, 50000)">
+            <div class="diamond">💎</div>
+            <div class="robux-text">+800 Robux</div>
+            <div class="bonus-text">+500 Robux</div>
+            <div class="price-text">50.000đ</div>
+            <div class="qty-row">
+                <button class="qty-btn" onclick="event.stopPropagation(); changeQuantity(1, -1)">−</button>
+                <span class="qty-val" id="qty1">1</span>
+                <button class="qty-btn" onclick="event.stopPropagation(); changeQuantity(1, 1)">+</button>
+            </div>
+        </div>
+
+        <!-- Gói 2 -->
+        <div class="package" id="p2" onclick="choosePackage(2, 1700, 100000)">
+            <div class="diamond">💎</div>
+            <div class="robux-text">+1.700 Robux</div>
+            <div class="bonus-text">+1.000 Robux</div>
+            <div class="price-text">100.000đ</div>
+            <div class="qty-row">
+                <button class="qty-btn" onclick="event.stopPropagation(); changeQuantity(2, -1)">−</button>
+                <span class="qty-val" id="qty2">1</span>
+                <button class="qty-btn" onclick="event.stopPropagation(); changeQuantity(2, 1)">+</button>
+            </div>
+        </div>
+
+        <!-- Gói 3 -->
+        <div class="package" id="p3" onclick="choosePackage(3, 4500, 200000)">
+            <div class="diamond">💎</div>
+            <div class="robux-text">+4.500 Robux</div>
+            <div class="bonus-text">+2.250 Robux</div>
+            <div class="price-text">200.000đ</div>
+            <div class="qty-row">
+                <button class="qty-btn" onclick="event.stopPropagation(); changeQuantity(3, -1)">−</button>
+                <span class="qty-val" id="qty3">1</span>
+                <button class="qty-btn" onclick="event.stopPropagation(); changeQuantity(3, 1)">+</button>
+            </div>
+        </div>
     </div>
 </div>
 
-<!-- ===== MAIN CONTENT ===== -->
-<div class="container">
-
-    <!-- BƯỚC 1: TÊN TÀI KHOẢN -->
-    <div class="step-card">
-        <div class="step-title">1. Tra cứu tên tài khoản (username)</div>
-        
-        <div class="server-select">
-            <button class="server-btn active" id="serverVNG" onclick="selectServer('vng')">
-                🔒 Roblox VNG
-            </button>
-            <button class="server-btn" id="serverGlobal" onclick="selectServer('global')">
-                🌐 Roblox Quốc tế
-            </button>
-        </div>
-        
-        <div class="input-group">
-            <span class="input-icon">👤</span>
-            <input type="text" class="input-field" id="usernameInput" placeholder="Nhập tên tài khoản Roblox..." oninput="checkInput()">
-        </div>
-        
-        <div class="id-status" id="idStatusSuccess">✅ Tên tài khoản hợp lệ — có thể nạp</div>
-        <div class="id-status error" id="idStatusError">❌ Vui lòng nhập tên tài khoản hợp lệ</div>
-        
-        <button class="btn-check-id" id="checkBtn" onclick="checkUsername()">Xác nhận tài khoản</button>
+<!-- ===== BƯỚC 4: THANH TOÁN ===== -->
+<div class="card">
+    <div class="step-title">4. Xác nhận thông tin</div>
+    
+    <div class="info-row"><span>Tên tài khoản:</span><span id="showUser">—</span></div>
+    <div class="info-row"><span>Gói đã chọn:</span><span id="showPackage">—</span></div>
+    <div class="info-row"><span>Số lượng:</span><span id="showQty">—</span></div>
+    <div class="info-row"><span>Chi tiết thanh toán:</span><span id="showDetail">0 VNĐ</span></div>
+    <div class="info-row total"><span>Tổng thanh toán:</span><span id="showTotal">0 VNĐ</span></div>
+    
+    <div class="pay-title">Phương thức thanh toán</div>
+    <div class="pay-option selected" id="payOpt" onclick="choosePay()">
+        <div class="radio-circle"></div>
+        <span>📱 Quét mã QR (Momo/VietQR/Napas)</span>
     </div>
+    
+    <button class="btn-pay" id="btnPayNow" onclick="showQRModal()">Thanh toán ngay</button>
+</div>
 
-    <!-- BƯỚC 2: CHỌN GÓI ROBUX -->
-    <div class="step-card">
-        <div class="step-title">2. Chọn gói</div>
-        
-        <div class="packages-grid">
-            <!-- Gói 1 -->
-            <div class="package-card" id="pkg1" onclick="selectPackage(1, 800, 50000)">
-                <div class="package-img">💎</div>
-                <div class="package-robux">+800 Robux</div>
-                <div class="package-bonus">+500 Robux</div>
-                <div class="package-price">50.000đ</div>
-                <div class="qty-control">
-                    <button class="qty-btn" onclick="event.stopPropagation(); changeQty(1, -1)">−</button>
-                    <input type="number" class="qty-input" id="qty1" value="1" min="1" readonly>
-                    <button class="qty-btn" onclick="event.stopPropagation(); changeQty(1, 1)">+</button>
-                </div>
-            </div>
-
-            <!-- Gói 2 -->
-            <div class="package-card" id="pkg2" onclick="selectPackage(2, 1700, 100000)">
-                <div class="package-img">💎</div>
-                <div class="package-robux">+1.700 Robux</div>
-                <div class="package-bonus">+1.000 Robux</div>
-                <div class="package-price">100.000đ</div>
-                <div class="qty-control">
-                    <button class="qty-btn" onclick="event.stopPropagation(); changeQty(2, -1)">−</button>
-                    <input type="number" class="qty-input" id="qty2" value="1" min="1" readonly>
-                    <button class="qty-btn" onclick="event.stopPropagation(); changeQty(2, 1)">+</button>
-                </div>
-            </div>
-
-            <!-- Gói 3 -->
-            <div class="package-card" id="pkg3" onclick="selectPackage(3, 4500, 200000)">
-                <div class="package-img">💎</div>
-                <div class="package-robux">+4.500 Robux</div>
-                <div class="package-bonus">+2.250 Robux</div>
-                <div class="package-price">200.000đ</div>
-                <div class="qty-control">
-                    <button class="qty-btn" onclick="event.stopPropagation(); changeQty(3, -1)">−</button>
-                    <input type="number" class="qty-input" id="qty3" value="1" min="1" readonly>
-                    <button class="qty-btn" onclick="event.stopPropagation(); changeQty(3, 1)">+</button>
-                </div>
-            </div>
+<!-- ===== MODAL QR ===== -->
+<div class="modal" id="qrModal">
+    <div class="modal-content">
+        <div class="modal-title">Quét mã QR để thanh toán</div>
+        <div class="qr-box">
+            <!-- Link QR của bạn đã cập nhật ở đây! -->
+            <img src="https://i.postimg.cc/v84NFSg4/58d822dfc0984ac8bb15b30cc278627b.jpg" alt="QR Thanh toán">
         </div>
+        <div class="amount-show" id="modalAmount">0 VNĐ</div>
+        <div class="qr-desc">
+            Mở ứng dụng ngân hàng / Momo trên điện thoại<br>
+            → Quét mã QR bên trên để chuyển khoản<br>
+            → Nhập đúng số tiền hiển thị<br>
+            → Ghi chú: <strong id="noteAccount">—</strong><br>
+            → Sau khi chuyển tiền, vui lòng chờ vài phút để được nạp Robux
+        </div>
+        <button class="btn-close" onclick="closeModal()">Đã thanh toán ✓</button>
     </div>
+</div>
 
-    <!-- BƯỚC 4: THÔNG TIN THANH TOÁN -->
-    <div class="step-card">
-        <div class="step-title">4. Xác nhận thông tin</div>
-        
-        <div class="info-row">
-            <span>Tên tài khoản:</span>
-            <span id="infoUsername">—</span>
-        </div>
-        <div class="info-row">
-            <span>Gói đã chọn:</span>
-            <span id="infoPackage">—</span>
-        </div>
-        <div class="info-row">
-            <span>Số lượng:</span>
-            <span id="infoQty">—</span>
-        </div>
-        <div class="info-row">
-            <span>Chi tiết thanh toán:</span>
-            <span id="infoDetail">0 VNĐ</span>
-        </div>
-        <div class="info-row total">
-            <span>Tổng thanh toán:</span>
-            <span id="infoTotal">0 VNĐ</span>
-        </div>
+<!-- ===== JAVASCRIPT — HOẠT ĐỘNG ===== -->
+<script>
+// Dữ liệu toàn cục
+let accountName = '';
+let accountVerified = false;
+let selectedPkg = null;
+let quantities = {1:1, 2:1, 3:1};
+let selectedPayMethod = 'qr';
 
-        <div class="payment-methods">
-            <div class="payment-title">Phương thức thanh toán</div>
-            
-            <div class="payment-option selected" id="payQR" onclick="selectPayment('qr')">
-                <div class="payment-radio"></div>
-                <span>📱 Qu
+// Chọn server
+function switchServer(type) {
+    const vng = document.getElementById('btnVNG');
+    const global = document.getElementById('btnGlobal');
+    if (type === 'vng') {
+        vng.style.background = '#e83737';
+        vng.style.color = '#fff';
+        global.style.background = '#f0f4ff';
+        global.style.color = '#333';
+    } else {
+        global.style.background = '#e83737';
+        global.style.color = '#fff';
+        vng.style.background = '#f0f4ff';
+        vng.style.color = '#333';
+    }
+    accountVerified = false;
+    document.getElementById('showUser').textContent = '—';
+}
+
+// Kiểm tra khi gõ
+function checkUserInput() {
+    const val = document.getElementById('username').value.trim();
+    document.getElementById('errorMsg').style.display = 'none';
+    if (val.length > 0) {
+        document.getElementById('btnCheckUser').disabled = false;
+    } else {
+        document.getElementById('btnCheckUser').disabled = true;
+    }
+}
+
+// Xác nhận tài khoản
+function verifyUser() {
+    const val = document.getElementById('username').value.trim();
+    if (val.length < 2) {
+        document.getElementById('errorMsg').style.display = 'block';
+        return;
+    }
+    accountName = val;
+    accountVerified = true;
+    document.getElementById('showUser').textContent = val;
+    document.getElementById('errorMsg').style.display = 'none';
+    updateTotal();
+}
+
+// Chọn gói
+function choosePackage(id, robux, price) {
+    // Bỏ chọn tất cả
+    document.querySelectorAll('.package').forEach(p => p.classList.remove('selected'));
+    // Chọn gói hiện tại
+    document.getElementById('p'+id).classList.add('selected');
+    selectedPkg = {id: id, robux: robux, price: price};
+    // Cập nhật thông tin
+    document.getElementById('showPackage').textContent = '+' + robux + ' Robux';
+    document.getElementById('showQty').textContent = quantities[id];
+    updateTotal();
+}
+
+// Thay đổi số lượng
+function changeQuantity(id, delta) {
+    let newQty = quantities[id] + delta;
+    if (newQty < 1) newQty = 1;
+    if (newQty > 99) newQty = 99;
+    quantities[id] = newQty;
+    document.getElementById('qty'+id).textContent = newQty;
+    // Nếu gói này đang được chọn → cập nhật
+    if (selectedPkg && selectedPkg.id === id) {
+        document.getElementById('showQty').textContent = newQty;
+        updateTotal();
+    }
+}
+
+// Tính tổng tiền
+function updateTotal() {
+    if (!selectedPkg || !accountVerified) {
+        document.getElementById('showDetail').textContent = '0 VNĐ';
+        document.getElementById('showTotal').textContent = '0 VNĐ';
+        document.getElementById('btnPayNow').classList.remove('active');
+        document.getElementById('btnPayNow').style.cursor = 'not-allowed';
+        return;
+    }
+    const total = selectedPkg.price * quantities[selectedPkg.id];
+    const formatTotal = total.toLocaleString('vi-VN') + ' VNĐ';
+    document.getElementById('showDetail').textContent = 
+        selectedPkg.price.toLocaleString('vi-VN') + 'đ × ' + quantities[selectedPkg.id] + ' gói';
+    document.getElementById('showTotal').textContent = formatTotal;
+    document.getElementById('modalAmount').textContent = formatTotal;
+    document.getElementById('noteAccount').textContent = accountName;
+    // Bật nút thanh toán
+    document.getElementById('btnPayNow').classList.add('active');
+    document.getElementById('btnPayNow').style.cursor = 'pointer';
+}
+
+// Chọn phương thức thanh toán
+function choosePay() {
+    document.getElementById('payOpt').classList.toggle('selected');
+}
+
+// Hiện QR
+function showQRModal() {
+    if (!selectedPkg || !accountVerified) {
+        alert('⚠️ Vui lòng nhập tên tài khoản và chọn gói trước!');
+        return;
+    }
+    document.getElementById('qrModal').classList.add('show');
+}
+
+// Đóng modal
+function closeModal() {
+    document.getElementById('qrModal').classList.remove('show');
+}
+
+// Đóng modal khi bấm bên ngoài
+document.getElementById('qrModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+</script>
+
+</body>
+</html>
