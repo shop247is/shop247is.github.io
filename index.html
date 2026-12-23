@@ -5,560 +5,288 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SHOPJOIVN.COM - Kho Tài Khoản Game</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f5f7fa; max-width: 480px; margin: 0 auto; padding-bottom: 80px; }
+
+        /* === HEADER === */
+        .header {
+            background: #fff; padding: 12px 15px; display: flex;
+            justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 99;
         }
-        body {
-            background: #f5f7fa;
-            min-height: 100vh;
-            max-width: 480px;
-            margin: 0 auto;
-            padding-bottom: 80px;
+        .logo { font-size: 20px; font-weight: bold; color: #ff8800; }
+        .header-right { display: flex; gap: 12px; align-items: center; }
+        .user-badge { background: #000; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 14px; }
+        .menu-btn { width: 36px; height: 36px; border: 1px solid #ddd; border-radius: 6px; background: #fff; font-size: 18px; cursor: pointer; }
+
+        /* === SEARCH === */
+        .search-bar { padding: 12px 15px; background: #fff; }
+        .search-bar input {
+            width: 100%; padding: 10px 12px; border: 1px solid #eee;
+            border-radius: 6px; font-size: 15px; background: #f9f9f9;
         }
 
-        /* ===== HEADER ===== */
-        .top-header {
-            background: #fff;
-            padding: 12px 15px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #eee;
-            position: sticky;
-            top: 0;
-            z-index: 98;
+        /* === SIDEBAR === */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 199; display: none;
         }
-        .logo-text {
-            font-size: 20px;
-            font-weight: 900;
-            background: linear-gradient(90deg, #ff8800, #ffcc00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .user-badge {
-            background: #000;
-            color: #fff;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 15px;
-        }
-        .menu-btn {
-            width: 38px;
-            height: 38px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            background: #fff;
-            font-size: 18px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* ===== SIDEBAR ===== */
-        .sidebar-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 999;
-            display: none;
-        }
-        .sidebar-overlay.show {
-            display: block;
-        }
+        .overlay.show { display: block; }
         .sidebar {
-            position: fixed;
-            top: 0;
-            right: 0;
-            width: 280px;
-            height: 100%;
-            background: #fff;
-            z-index: 1000;
-            transform: translateX(100%);
-            transition: transform 0.3s ease;
-            overflow-y: auto;
+            position: fixed; top: 0; right: 0; width: 280px; height: 100%;
+            background: #fff; z-index: 200; transform: translateX(100%);
+            transition: 0.3s; overflow-y: auto;
         }
-        .sidebar.show {
-            transform: translateX(0);
+        .sidebar.show { transform: translateX(0); }
+        .sidebar-close { text-align: right; padding: 15px 20px; font-size: 24px; cursor: pointer; color: #888; }
+        .sidebar-user { padding: 0 20px 10px; color: #777; font-size: 14px; }
+        .sidebar-menu div {
+            padding: 14px 20px; font-size: 16px; cursor: pointer;
+            border-bottom: 1px solid #f5f5f5;
         }
-        .sidebar-header {
-            padding: 18px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
+        .sidebar-menu div:hover { background: #f9f9f9; }
+
+        /* === TOP NẠP === */
+        .card { background: #fff; margin: 15px; border-radius: 10px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+        .card h3 { font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .topnap-item { display: flex; justify-content: space-between; padding: 8px 0; }
+        .topnap-left { display: flex; gap: 12px; align-items: center; }
+        .rank {
+            width: 26px; height: 26px; background: #eee; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 14px;
         }
-        .sidebar-close {
-            font-size: 26px;
-            color: #888;
-            cursor: pointer;
-            background: none;
-            border: none;
-        }
-        .sidebar-search {
-            padding: 15px 20px;
-        }
-        .sidebar-search input {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid #eee;
-            border-radius: 8px;
-            background: #f9f9f9;
-            font-size: 14px;
-        }
-        .sidebar-user {
-            padding: 0 20px 12px;
-            color: #888;
-            font-size: 14px;
-        }
-        .sidebar-menu {
-            padding: 0;
-        }
-        .sidebar-menu-item {
-            padding: 14px 20px;
-            font-size: 16px;
-            color: #222;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .sidebar-menu-item:hover {
-            background: #f5f5f5;
-        }
-        .sidebar-divider {
-            height: 1px;
-            background: #eee;
-            margin: 8px 0;
-        }
-        .menu-arrow {
-            color: #ccc;
-            font-size: 14px;
+        .amount { color: #009933; font-weight: 600; }
+        .btn-primary {
+            width: 100%; background: linear-gradient(90deg, #8b0000, #cc3300);
+            color: #fff; border: none; padding: 12px; border-radius: 6px;
+            font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;
         }
 
-        /* ===== TOP NẠP ===== */
-        .topnap-card {
-            background: #fff;
-            margin: 15px;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        /* === SẢN PHẨM === */
+        .section-title { font-size: 19px; font-weight: bold; margin: 25px 15px 5px; }
+        .section-desc { color: #777; margin: 0 15px 15px; font-size: 15px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 15px; }
+        .prod-card { background: #fff; border-radius: 10px; overflow: hidden; }
+        .prod-img {
+            height: 120px; background: linear-gradient(135deg, #1e40af, #3b82f6);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: bold; text-align: center; padding: 8px;
         }
-        .topnap-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #222;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .topnap-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .topnap-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .topnap-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .topnap-rank {
-            width: 28px;
-            height: 28px;
-            background: #f0f0f0;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .topnap-name {
-            font-size: 15px;
-            color: #333;
-        }
-        .topnap-amount {
-            font-size: 15px;
-            color: #009933;
-            font-weight: 600;
-        }
-        .btn-napngay {
-            width: 100%;
-            background: linear-gradient(90deg, #8b0000, #cc3300);
-            color: #fff;
-            border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        /* ===== SECTION TITLE ===== */
-        .section-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #222;
-            margin: 25px 15px 8px;
-        }
-        .section-desc {
-            font-size: 15px;
-            color: #777;
-            margin: 0 15px 18px;
-            line-height: 1.5;
-        }
-
-        /* ===== PRODUCT GRID ===== */
-        .product-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            padding: 0 15px;
-            margin-bottom: 30px;
-        }
-        .product-card {
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .product-img {
-            width: 100%;
-            height: 130px;
-            background: linear-gradient(135deg, #1e40af, #3b82f6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: bold;
-            color: #fff;
-            text-align: center;
-            padding: 10px;
-        }
-        .product-body {
-            padding: 14px;
-        }
-        .product-name {
-            font-size: 16px;
-            font-weight: 600;
-            color: #222;
-            margin-bottom: 8px;
-        }
-        .product-price {
-            font-size: 20px;
-            font-weight: 900;
-            color: #ff6600;
-            margin-bottom: 8px;
-        }
-        .product-sold {
-            font-size: 13px;
-            color: #22aa22;
-            margin-bottom: 12px;
-        }
+        .prod-body { padding: 12px; }
+        .prod-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .prod-price { font-size: 18px; font-weight: bold; color: #ff6600; margin-bottom: 4px; }
+        .prod-sold { font-size: 13px; color: #22aa22; margin-bottom: 10px; }
         .btn-view {
-            width: 100%;
-            background: #8b0000;
-            color: #fff;
-            border: none;
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
+            width: 100%; background: #8b0000; color: #fff; border: none;
+            padding: 8px; border-radius: 5px; font-weight: bold; cursor: pointer;
         }
 
-        /* ===== NẠP TIỀN TRANG ===== */
-        .nap-tien-page {
-            display: none;
-        }
-        .nap-tien-page.show {
-            display: block;
-        }
-        .main-page.hide {
-            display: none;
-        }
+        /* === NẠP TIỀN PAGE === */
+        .page { display: none; }
+        .page.active { display: block; }
         .page-header {
-            background: #fff;
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-            position: sticky;
-            top: 0;
-            z-index: 97;
+            background: #fff; padding: 12px 15px; display: flex; align-items: center;
+            border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 98;
         }
-        .back-btn {
-            font-size: 20px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            margin-right: 12px;
-            color: #333;
+        .back-btn { font-size: 20px; background: none; border: none; cursor: pointer; margin-right: 10px; }
+        .page-title { font-size: 17px; font-weight: bold; }
+        .payment-methods { display: flex; gap: 12px; padding: 15px; overflow-x: auto; }
+        .method-card {
+            min-width: 140px; background: #fff; border-radius: 8px; padding: 15px; text-align: center;
+            border: 2px solid transparent; cursor: pointer;
         }
-        .page-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #222;
-        }
-        .page-desc {
-            padding: 15px;
-            font-size: 15px;
-            color: #666;
-            line-height: 1.5;
-        }
-        .payment-options {
-            display: flex;
-            gap: 15px;
-            padding: 0 15px 20px;
-            overflow-x: auto;
-        }
-        .payment-option {
-            min-width: 160px;
-            background: #fff;
-            border-radius: 12px;
-            padding: 20px 15px;
-            text-align: center;
-            border: 2px solid transparent;
-            cursor: pointer;
-        }
-        .payment-option.active {
-            border-color: #ff8800;
-        }
-        .payment-icon {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-        .payment-name {
-            font-size: 17px;
-            font-weight: bold;
-            color: #222;
-            margin-bottom: 5px;
-        }
-        .payment-desc {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-        .payment-tag {
-            background: #22c55e;
-            color: #fff;
-            font-size: 12px;
-            padding: 3px 10px;
-            border-radius: 15px;
-            display: inline-block;
-        }
-        .payment-tag.gray {
-            background: #e5e7eb;
-            color: #666;
-        }
-        .dots-indicator {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #ddd;
-            display: inline-block;
-            margin: 0 4px;
-        }
-        .dot.active {
-            background: #333;
-        }
-        .select-prompt {
-            text-align: center;
-            font-size: 15px;
-            color: #666;
-            margin-bottom: 20px;
-        }
-        .btn-continue {
-            width: calc(100% - 30px);
-            margin: 0 15px 30px;
-            background: #d1d5db;
-            color: #6b7280;
-            border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: not-allowed;
-        }
-        .btn-continue.active {
-            background: #ff8800;
-            color: #fff;
-            cursor: pointer;
-        }
-
-        /* ===== FORM NHẬP SỐ TIỀN ===== */
-        .amount-form {
-            background: #fff;
-            margin: 15px;
-            border-radius: 12px;
-            padding: 25px 20px;
-            display: none;
-        }
-        .amount-form.show {
-            display: block;
-        }
-        .amount-label {
-            text-align: center;
-            font-size: 16px;
-            color: #888;
-            margin-bottom: 10px;
-        }
-        .amount-value {
-            text-align: center;
-            font-size: 42px;
-            font-weight: 900;
-            color: #333;
-            margin-bottom: 10px;
-        }
-        .amount-edit {
-            text-align: center;
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 25px;
-        }
-        .amount-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
+        .method-card.selected { border-color: #ff8800; }
+        .method-icon { font-size: 24px; margin-bottom: 8px; }
+        .method-name { font-weight: bold; margin-bottom: 4px; }
+        .method-desc { font-size: 12px; color: #777; }
+        .amount-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px; }
         .amount-btn {
-            padding: 15px;
-            background: #f3f4f6;
-            border: none;
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: 600;
-            color: #333;
-            cursor: pointer;
+            padding: 14px; background: #f3f4f6; border: none; border-radius: 6px;
+            font-size: 16px; cursor: pointer;
         }
-        .amount-btn.selected {
-            background: #ff8800;
-            color: #fff;
+        .amount-btn.selected { background: #ff8800; color: #fff; }
+        .hint-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; padding: 12px; margin: 15px; font-size: 14px; color: #92400e; }
+        .qr-box { text-align: center; padding: 20px; background: #fff; margin: 15px; border-radius: 10px; }
+        .qr-box img { max-width: 250px; width: 100%; }
+        .btn-block {
+            display: block; width: calc(100% - 30px); margin: 15px;
+            padding: 13px; background: #ff8800; color: #fff; border: none;
+            border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;
         }
-        .bank-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 15px;
-            background: #f3f4f6;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 15px;
-        }
-        .hint-text {
-            font-size: 14px;
-            color: #666;
-            line-height: 1.5;
-            margin-bottom: 15px;
-        }
-        .warning-box {
-            background: #fffbeb;
-            border: 1px solid #fcd34d;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-        .warning-text {
-            font-size: 14px;
-            color: #92400e;
-            line-height: 1.6;
-        }
-        .warning-text strong {
-            color: #dc2626;
-        }
-        .btn-confirm {
-            width: 100%;
-            background: #d1d5db;
-            color: #9ca3af;
-            border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: not-allowed;
-        }
-        .btn-confirm.active {
-            background: #ff8800;
-            color: #fff;
-            cursor: pointer;
-        }
+        .btn-block:disabled { background: #ccc; cursor: not-allowed; }
 
-        /* ===== MÃ QR THANH TOÁN ===== */
-        .qr-payment {
-            background: #fff;
-            margin: 15px;
-            border-radius: 12px;
-            padding: 25px 20px;
-            display: none;
-            text-align: center;
+        /* === CHAT BUTTON === */
+        .chat-btn {
+            position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px;
+            background: #000; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 24px; color: #fff; cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15); z-index: 90;
         }
-        .qr-payment.show {
-            display: block;
-        }
-        .breadcrumb {
-            font-size: 13px;
-            color: #888;
-            text-align: left;
-            margin-bottom: 20px;
-        }
-        .qr-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #222;
-            text-align: left;
-            margin-bottom: 15px;
-        }
-        .qr-desc {
-            font-size: 15px;
-            color: #666;
-            text-align: left;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-        .qr-image-box {
-            width: 240px;
-            height: 240px;
-            margin: 0 auto 15px;
-            background: #fff;
-            border: 1px solid #eee;
-            border-radius: 8px;
-            padding: 10px;
-        }
-        .qr-image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .qr-note {
-            font-size: 14px;
-            color: #666;
-            margin-top: 10px;
-        }
-        .btn-back-qr {
-            margin-top: 2
+    </style>
+</head>
+<body>
+
+<!-- ===== TRANG CHÍNH ===== -->
+<div id="mainPage" class="page active">
+    <!-- Header -->
+    <div class="header">
+        <span class="logo">🔥SHOPJOIVN</span>
+        <div class="header-right">
+            <span class="user-badge">TR</span>
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+        <input type="text" placeholder="Tìm danh mục, túi mò...">
+    </div>
+
+    <!-- Top Nạp -->
+    <div class="card">
+        <h3>🏆 TOP NẠP</h3>
+        <div class="topnap-item">
+            <div class="topnap-left"><span class="rank">1</span><span>than****</span></div>
+            <span class="amount">2.430.000đ</span>
+        </div>
+        <div class="topnap-item">
+            <div class="topnap-left"><span class="rank">2</span><span>buoi****</span></div>
+            <span class="amount">1.791.350đ</span>
+        </div>
+        <div class="topnap-item">
+            <div class="topnap-left"><span class="rank">3</span><span>tuan****</span></div>
+            <span class="amount">1.350.000đ</span>
+        </div>
+        <div class="topnap-item">
+            <div class="topnap-left"><span class="rank">4</span><span>zoiv*****</span></div>
+            <span class="amount">1.222.000đ</span>
+        </div>
+        <div class="topnap-item">
+            <div class="topnap-left"><span class="rank">5</span><span>apba3*****</span></div>
+            <span class="amount">1.120.000đ</span>
+        </div>
+        <button class="btn-primary" onclick="showPage('napPage')">NẠP NGAY</button>
+    </div>
+
+    <!-- Kho Acc -->
+    <h2 class="section-title">Kho Acc FF Và Blox Fruit</h2>
+    <p class="section-desc">Chọn một gian để xem hàng đang có. Thuê 20 năm, nhận thông tin đăng nhập ngay.</p>
+
+    <div class="grid">
+        <div class="prod-card">
+            <div class="prod-img">Blox Fruit<br>49K</div>
+            <div class="prod-body">
+                <div class="prod-name">Acc Blox Fruit 49K</div>
+                <div class="prod-price">49.000đ</div>
+                <div class="prod-sold">✓ Đã bán: 961</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết tài khoản!')">Xem tài khoản</button>
+            </div>
+        </div>
+        <div class="prod-card">
+            <div class="prod-img" style="background:linear-gradient(135deg, #b45309, #f59e0b);">Blox Fruit<br>99K</div>
+            <div class="prod-body">
+                <div class="prod-name">Acc Blox Fruit 99K</div>
+                <div class="prod-price">99.000đ</div>
+                <div class="prod-sold">✓ Đã bán: 2.889</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết tài khoản!')">Xem tài khoản</button>
+            </div>
+        </div>
+        <div class="prod-card">
+            <div class="prod-img" style="background:linear-gradient(135deg, #166534, #22c55e);">Blox Fruit<br>149K</div>
+            <div class="prod-body">
+                <div class="prod-name">Acc Blox Fruit 149K</div>
+                <div class="prod-price">149.000đ</div>
+                <div class="prod-sold">✓ Đã bán: 1.785</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết tài khoản!')">Xem tài khoản</button>
+            </div>
+        </div>
+        <div class="prod-card">
+            <div class="prod-img" style="background:linear-gradient(135deg, #7e22ce, #a855f7);">Blox Fruit<br>199K</div>
+            <div class="prod-body">
+                <div class="prod-name">Acc Blox Fruit 199K</div>
+                <div class="prod-price">199.000đ</div>
+                <div class="prod-sold">✓ Đã bán: 2.054</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết tài khoản!')">Xem tài khoản</button>
+            </div>
+        </div>
+        <div class="prod-card">
+            <div class="prod-img" style="background:linear-gradient(135deg, #991b1b, #ef4444);">Blox Fruit<br>299K</div>
+            <div class="prod-body">
+                <div class="prod-name">Acc Blox Fruit 299K</div>
+                <div class="prod-price">299.000đ</div>
+                <div class="prod-sold">✓ Đã bán: 327</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết tài khoản!')">Xem tài khoản</button>
+            </div>
+        </div>
+        <div class="prod-card">
+            <div class="prod-img" style="background:linear-gradient(135deg, #0f172a, #475569);">Blox Fruit<br>499K</div>
+            <div class="prod-body">
+                <div class="prod-name">Acc Blox Fruit 499K</div>
+                <div class="prod-price">499.000đ</div>
+                <div class="prod-sold">✓ Đã bán: 128</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết tài khoản!')">Xem tài khoản</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== TRANG NẠP TIỀN ===== -->
+<div id="napPage" class="page">
+    <div class="page-header">
+        <button class="back-btn" onclick="showPage('mainPage')">←</button>
+        <span class="page-title">Nạp tiền</span>
+    </div>
+    <p style="padding:15px; color:#666;">Chọn phương thức để xem hạn mức và thời gian vào tiền.</p>
+
+    <!-- Bước 1: Chọn phương thức -->
+    <div id="step1">
+        <div class="payment-methods">
+            <div class="method-card selected" id="methodTransfer" onclick="selectMethod('transfer')">
+                <div class="method-icon">⚡</div>
+                <div class="method-name">Chuyển khoản</div>
+                <div class="method-desc">Nhận số tài khoản riêng</div>
+                <span style="background:#22c55e; color:#fff; font-size:11px; padding:2px 6px; border-radius:10px; margin-top:6px; display:inline-block;">Nhận 100%</span>
+            </div>
+            <div class="method-card" id="methodCard" onclick="selectMethod('card')">
+                <div class="method-icon">💳</div>
+                <div class="method-name">Thẻ cào</div>
+                <div class="method-desc">Viettel • Vinaphone</div>
+                <span style="background:#ddd; color:#666; font-size:11px; padding:2px 6px; border-radius:10px; margin-top:6px; display:inline-block;">1–3 phút</span>
+            </div>
+        </div>
+        <button class="btn-block" id="nextBtn" onclick="goStep2()">Tiếp tục</button>
+    </div>
+
+    <!-- Bước 2: Chọn số tiền -->
+    <div id="step2" style="display:none;">
+        <p style="text-align:center; font-size:16px; color:#888; margin-top:20px;">SỐ TIỀN MUỐN NẠP</p>
+        <p style="text-align:center; font-size:40px; font-weight:bold; color:#333;" id="selectedAmount">0đ</p>
+        <p style="text-align:center; color:#666; font-size:14px; margin-bottom:10px;">✏️ Bấm vào đây để nhập số tiền khác</p>
+
+        <div class="amount-grid">
+            <button class="amount-btn" onclick="chooseAmount(50000)">50.000đ</button>
+            <button class="amount-btn" onclick="chooseAmount(100000)">100.000đ</button>
+            <button class="amount-btn" onclick="chooseAmount(150000)">150.000đ</button>
+            <button class="amount-btn" onclick="chooseAmount(200000)">200.000đ</button>
+            <button class="amount-btn" onclick="chooseAmount(500000)">500.000đ</button>
+            <button class="amount-btn" onclick="chooseAmount(1000000)">1.000.000đ</button>
+        </div>
+
+        <div style="background:#f3f4f6; margin:15px; padding:12px; border-radius:6px; display:flex; align-items:center; gap:8px;">
+            <span>🏦</span><span style="font-weight:bold;">Ngân Hàng</span>
+        </div>
+
+        <p style="padding:0 15px; font-size:14px; color:#666;">Cổng sẽ cấp một số tài khoản riêng cho lượt nạp này, dùng một lần trong 15 phút.</p>
+
+        <div class="hint-box">
+            ⚠️ Mã sống 15 phút — nạp thêm thì tạo mã mới.<br>
+            <strong style="color:red;">Chuyển nhiều lần vào một mã: KHÔNG HỖ TRỢ.</strong>
+        </div>
+
+        <button class="btn-block" id="confirmBtn" disabled onclick="goStep3()">Nhập số tiền muốn nạp</button>
+    </div>
+
+    <!-- Bước 3: Mã QR -->
+    <div id="step3" style="display:none;">
+        <p style="padding
