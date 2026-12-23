@@ -3,495 +3,357 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHOPJOIVN.COM - Shop Acc Blox Fruit Uy Tín</title>
+    <title>SHOPJOIVN.COM - Kho Tài Khoản Game</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
         }
         body {
-            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            background: #f5f5f5;
             min-height: 100vh;
             max-width: 480px;
             margin: 0 auto;
-            color: #fff;
-            padding-bottom: 80px;
         }
 
         /* ===== HEADER ===== */
-        .header {
-            background: linear-gradient(90deg, #ff6b00, #ffaa00);
-            padding: 12px 16px;
+        .top-header {
+            background: #fff;
+            padding: 12px 15px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
             position: sticky;
             top: 0;
-            z-index: 99;
-            box-shadow: 0 2px 10px rgba(255, 107, 0, 0.3);
+            z-index: 98;
         }
-        .logo {
-            font-size: 20px;
-            font-weight: 900;
-            color: #000;
-            text-shadow: 1px 1px 0 #fff;
+        .logo-img {
+            height: 45px;
         }
-        .btn-login {
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-badge {
             background: #000;
             color: #fff;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .menu-btn {
-            background: #fff;
-            color: #000;
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            font-size: 18px;
-            margin-left: 10px;
-            cursor: pointer;
-        }
-
-        /* ===== CONTAINER ===== */
-        .container {
-            padding: 16px;
-        }
-
-        /* ===== PRODUCT GRID ===== */
-        .product-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-top: 10px;
-        }
-        .product-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        .product-img {
-            width: 100%;
-            height: 140px;
-            background: linear-gradient(135deg, #0066ff, #00ccff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: 700;
-            color: #fff;
-            text-align: center;
-            padding: 10px;
-        }
-        .product-body {
-            padding: 14px;
-        }
-        .product-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: #111;
-            margin-bottom: 6px;
-        }
-        .product-price {
-            font-size: 20px;
-            font-weight: 900;
-            color: #ff6b00;
-            margin-bottom: 8px;
-        }
-        .product-sold {
-            font-size: 13px;
-            color: #22c55e;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .btn-view {
-            width: 100%;
-            background: linear-gradient(90deg, #990000, #cc0000);
-            color: #fff;
-            border: none;
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* ===== NẠP TIỀN ===== */
-        .deposit-section {
-            background: #fff;
-            border-radius: 16px;
-            padding: 20px;
-            margin-top: 24px;
-            color: #333;
-        }
-        .deposit-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #111;
-            margin-bottom: 16px;
-            text-align: center;
-        }
-        .amount-display {
-            text-align: center;
-            font-size: 42px;
-            font-weight: 900;
-            color: #111;
-            margin-bottom: 10px;
-        }
-        .amount-note {
-            text-align: center;
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 20px;
-        }
-        .amount-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .amount-btn {
-            padding: 14px;
-            background: #f3f4f6;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            color: #111;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .amount-btn.selected {
-            background: #ff6b00;
-            color: #fff;
-        }
-        .bank-option {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px;
-            background: #f3f4f6;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            font-size: 16px;
-            font-weight: 600;
-            color: #111;
-        }
-        .warning-box {
-            background: #fffbeb;
-            border: 1px solid #fcd34d;
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 20px;
-        }
-        .warning-text {
-            font-size: 13px;
-            color: #92400e;
-            line-height: 1.6;
-        }
-        .warning-text strong {
-            color: #dc2626;
-        }
-        .btn-deposit {
-            width: 100%;
-            background: #ff6b00;
-            color: #fff;
-            border: none;
-            padding: 14px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        /* ===== MÃ QR THANH TOÁN ===== */
-        .qr-section {
-            background: #fff;
-            border-radius: 16px;
-            padding: 24px;
-            margin-top: 20px;
-            color: #333;
-            text-align: center;
-            display: none;
-        }
-        .qr-section.show {
-            display: block;
-        }
-        .qr-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #111;
-            margin-bottom: 16px;
-        }
-        .qr-box {
-            width: 220px;
-            height: 220px;
-            border: 1px solid #ddd;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-            background: #fff;
-        }
-        .qr-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 8px;
-        }
-        .qr-timer {
-            display: inline-block;
-            background: #f3f4f6;
             padding: 6px 14px;
             border-radius: 20px;
-            font-size: 14px;
-            color: #333;
-            margin: 8px;
-        }
-        .qr-amount {
-            font-size: 22px;
-            font-weight: 900;
-            color: #ff6b00;
-            margin-bottom: 20px;
-        }
-        .bank-details {
-            text-align: left;
-            background: #f9fafb;
-            padding: 16px;
-            border-radius: 10px;
-            margin-top: 16px;
-        }
-        .bank-details p {
-            font-size: 14px;
-            color: #444;
-            margin: 8px 0;
-        }
-        .bank-details strong {
-            color: #111;
-        }
-        .btn-back {
-            margin-top: 16px;
-            background: #e5e7eb;
-            color: #333;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 8px;
+            font-weight: bold;
             font-size: 15px;
+        }
+        .menu-toggle {
+            width: 38px;
+            height: 38px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 18px;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        /* ===== MODAL ĐĂNG NHẬP / ĐĂNG KÝ ===== */
-        .modal-overlay {
+        /* ===== SEARCH BAR ===== */
+        .search-bar {
+            padding: 12px 15px;
+            background: #fff;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #f9f9f9;
+        }
+
+        /* ===== SIDEBAR MENU ===== */
+        .sidebar-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
             display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
         }
-        .modal-overlay.show {
-            display: flex;
-        }
-        .modal {
-            background: #fff;
-            width: 90%;
-            max-width: 400px;
-            border-radius: 20px;
-            padding: 28px;
-            color: #333;
-            position: relative;
-            animation: modalIn 0.3s ease;
-        }
-        @keyframes modalIn {
-            from { transform: translateY(30px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .modal-close {
-            position: absolute;
-            top: 16px;
-            right: 20px;
-            font-size: 24px;
-            color: #999;
-            cursor: pointer;
-        }
-        .modal-title {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        .modal-desc {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 24px;
-        }
-        .modal-link {
-            color: #ff6b00;
-            text-decoration: none;
-            font-weight: 500;
-            cursor: pointer;
-        }
-        .form-group {
-            margin-bottom: 16px;
-        }
-        .form-label {
+        .sidebar-overlay.show {
             display: block;
-            font-size: 15px;
-            font-weight: 500;
-            margin-bottom: 8px;
-            color: #333;
         }
-        .form-input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100%;
+            background: #fff;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
         }
-        .form-checkbox {
+        .sidebar.show {
+            transform: translateX(0);
+        }
+        .sidebar-header {
+            padding: 20px;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
         }
-        .form-checkbox label {
-            font-size: 14px;
-            color: #555;
+        .sidebar-logo {
+            height: 40px;
         }
-        .btn-modal {
-            width: 100%;
-            background: #ff6b00;
-            color: #fff;
-            border: none;
-            padding: 13px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
+        .sidebar-close {
+            font-size: 24px;
+            color: #888;
             cursor: pointer;
+            background: none;
+            border: none;
         }
-        .btn-modal:disabled {
-            background: #d1d5db;
-            cursor: not-allowed;
+        .sidebar-user {
+            padding: 15px 20px;
+            color: #666;
+            font-size: 14px;
         }
-        .modal-footer {
-            margin-top: 20px;
-            font-size: 13px;
-            color: #777;
-            text-align: center;
+        .sidebar-menu {
+            padding: 10px 0;
         }
-        .modal-footer a {
-            color: #ff6b00;
-            text-decoration: none;
+        .menu-item {
+            padding: 14px 20px;
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-item:hover {
+            background: #f5f5f5;
+        }
+        .menu-item.divider {
+            border-bottom: 1px solid #eee;
+            margin: 8px 0;
+        }
+        .menu-arrow {
+            color: #ccc;
+            font-size: 14px;
         }
 
-        /* ===== FOOTER FIXED ===== */
-        .footer-banner {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 480px;
-            background: linear-gradient(90deg, #ff6b00, #ffaa00);
-            padding: 12px;
-            text-align: center;
-            font-size: 18px;
-            font-weight: 900;
-            color: #000;
-            box-shadow: 0 -2px 10px rgba(255, 107, 0, 0.3);
+        /* ===== MAIN CONTENT ===== */
+        .container {
+            padding: 15px;
         }
-        .hidden { display: none !important; }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0 15px;
+        }
+
+        /* ===== PRODUCT GRID - RÚT KIM CƯƠNG ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .product-img {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #1a1a4e, #2a2a7a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+        }
+        .product-body {
+            padding: 12px;
+        }
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .product-price {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        .price-value {
+            color: #e63946;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .btn-view {
+            width: 100%;
+            background: #8b0000;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-view:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== BOTTOM CHAT BUTTON ===== */
+        .chat-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 90;
+        }
     </style>
 </head>
 <body>
 
 <!-- ===== HEADER ===== -->
-<div class="header">
-    <div class="logo">SHOPJOIVN.COM</div>
-    <div style="display:flex;align-items:center;">
-        <button class="btn-login" onclick="openModal('login')">Đăng nhập</button>
-        <button class="menu-btn">☰</button>
+<div class="top-header">
+    <span style="font-size: 20px; font-weight: 900; color: #ff8800;">🔥SHOPJOIVN.COM🔥</span>
+    <div class="header-actions">
+        <span class="user-badge" id="userBadge" style="display:none;">TR</span>
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
     </div>
 </div>
 
-<!-- ===== SẢN PHẨM ===== -->
+<!-- ===== SEARCH ===== -->
+<div class="search-bar">
+    <input type="text" class="search-input" placeholder="Tìm danh mục, túi mò...">
+</div>
+
+<!-- ===== SIDEBAR OVERLAY ===== -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ===== SIDEBAR MENU ===== -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <span style="font-size: 18px; font-weight: bold; color: #ff8800;">🔥SHOPJOIVN</span>
+        <button class="sidebar-close" onclick="closeSidebar()">×</button>
+    </div>
+    <div class="sidebar-user" id="sidebarUser">tranquaiom</div>
+    <div class="sidebar-menu">
+        <div class="menu-item" onclick="alert('Đang mở: Tài khoản game')">Tài khoản game</div>
+        <div class="menu-item" onclick="alert('Đang mở: Túi mò')">Túi mò</div>
+        <div class="menu-item" onclick="alert('Đang mở: Rút vật phẩm')">Rút vật phẩm</div>
+        <div class="menu-item divider"></div>
+        <div class="menu-item" onclick="alert('Đang mở: Bảng điều khiển')">Bảng điều khiển</div>
+        <div class="menu-item" onclick="alert('Đang mở: Nạp tiền')">Nạp tiền</div>
+        <div class="menu-item" onclick="alert('Đang mở: Kho vật phẩm')">Kho vật phẩm</div>
+        <div class="menu-item" onclick="alert('Đang mở: Lịch sử nạp tiền')">
+            Lịch sử nạp tiền
+            <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item" onclick="alert('Đang mở: Lịch sử nạp thẻ')">
+            Lịch sử nạp thẻ
+            <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item" onclick="alert('Đang mở: Tài khoản đã thuê')">
+            Tài khoản đã thuê
+            <span class="menu-arrow">→</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
 <div class="container">
+    <h2 class="section-title">Rút Kim Cương Free Fire</h2>
+    
     <div class="product-grid">
+        <!-- SP 1 -->
         <div class="product-card">
-            <div class="product-img">TÚI ET JOI<br>BLOX FRUIT</div>
+            <div class="product-img">💎<br>RÚT KIM CƯƠNG</div>
             <div class="product-body">
-                <div class="product-name">Acc Blox Fruit</div>
-                <div class="product-price">49.000₫</div>
-                <div class="product-sold">✅ Đã bán: 961</div>
-                <button class="btn-view">Xem tài khoản</button>
+                <div class="product-name">Rút kim cương Free Fire</div>
+                <div class="product-price">Từ <span class="price-value">19.000đ</span></div>
+                <button class="btn-view" onclick="alert('Mở chi tiết: Rút kim cương Free Fire')">Xem ngay</button>
             </div>
         </div>
+
+        <!-- SP 2 -->
         <div class="product-card">
-            <div class="product-img">TÚI ET JOI<br>BLOX FRUIT</div>
+            <div class="product-img" style="background: linear-gradient(135deg, #b8860b, #ffd700);">🏆<br>TÚI KIM CƯƠNG 19K</div>
             <div class="product-body">
-                <div class="product-name">Acc Blox Fruit</div>
-                <div class="product-price">99.000₫</div>
-                <div class="product-sold">✅ Đã bán: 2.889</div>
-                <button class="btn-view">Xem tài khoản</button>
+                <div class="product-name">Túi Kim Cương Free Fire 19K</div>
+                <div class="product-price"><span class="price-value">19.000đ</span>/lượt</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết: Túi Kim Cương 19K')">Xem ngay</button>
             </div>
         </div>
+
+        <!-- SP 3 -->
         <div class="product-card">
-            <div class="product-img">TÚI ET JOI<br>BLOX FRUIT</div>
+            <div class="product-img" style="background: linear-gradient(135deg, #8b0000, #ff4500);">🏆<br>TÚI KIM CƯƠNG 29K</div>
             <div class="product-body">
-                <div class="product-name">Acc Blox Fruit</div>
-                <div class="product-price">149.000₫</div>
-                <div class="product-sold">✅ Đã bán: 1.785</div>
-                <button class="btn-view">Xem tài khoản</button>
+                <div class="product-name">Túi Kim Cương Free Fire 29K</div>
+                <div class="product-price"><span class="price-value">29.000đ</span>/lượt</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết: Túi Kim Cương 29K')">Xem ngay</button>
             </div>
         </div>
+
+        <!-- SP 4 -->
         <div class="product-card">
-            <div class="product-img">TÚI ET JOI<br>BLOX FRUIT</div>
+            <div class="product-img" style="background: linear-gradient(135deg, #006400, #32cd32);">🏆<br>TÚI KIM CƯƠNG 59K</div>
             <div class="product-body">
-                <div class="product-name">Acc Blox Fruit</div>
-                <div class="product-price">199.000₫</div>
-                <div class="product-sold">✅ Đã bán: 2.054</div>
-                <button class="btn-view">Xem tài khoản</button>
+                <div class="product-name">Túi Kim Cương Free Fire 59K</div>
+                <div class="product-price"><span class="price-value">59.000đ</span>/lượt</div>
+                <button class="btn-view" onclick="alert('Mở chi tiết: Túi Kim Cương 59K')">Xem ngay</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ===== NẠP TIỀN BANNER ===== -->
-<div style="background:#fff;padding:16px;color:#333;margin-top:24px;">
-    <p style="font-size:15px;color:#444;">Tiền vào ví ngay khi giao dịch thành công. Chọn một cách để bắt đầu.</p>
-</div>
+<!-- ===== CHAT BUTTON ===== -->
+<div class="chat-btn" onclick="alert('Mở hỗ trợ trực tuyến! 💬')">💬</div>
 
-<!-- ===== CHỌN PHƯƠNG THỨC ===== -->
-<div class="container" id="depositContainer">
-    <div style="display:flex;gap:12px;margin-bottom:24px;overflow-x:auto;padding-bottom:4px;">
-        <div style="flex:1;min-width:160px;background:#fff;border-radius:12px;padding:20px;text-align:center;cursor-pointer;border:2px solid #ff6b00;">
-            <div style="font-size:28px;margin-bottom:8px;">⚡</div>
-            <div style="color:#111;font-weight:700;font-size:16px;">Chuyển khoản</div>
-            <div style="color:#888;font-size:12px;margin-top:4px;">Nhận số tài khoản riêng</div>
-            <div style="background:#22c55e;color:#fff;font-size:12px;padding:4px 10px;border-radius:20px;margin-top:8px;display:inline-block;">Nhận 100%</div>
-        </div>
-        <div style="flex:1;min-width:160px;background:#f3f4f6;border-radius:12px;padding:20px;text-align:center;opacity:0.6;">
-            <div style="font-size:28px;margin-bottom:8px;">💳</div>
-            <div style="color:#666;font-weight:600;font-size:16px;">Thẻ cào</div>
-            <div style="color:#888;font-size:12px;margin-top:4px;">Viettel • Vinaphone</div>
-            <div style="color:#888;font-size:11px;margin-top:8px;">1–3 phút xử lý</div>
-        </div>
-    </div>
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // Hiện user badge khi đã "đăng nhập"
+    document.getElementById('userBadge').style.display = 'block';
 
-    <!-- ===== NỘI DUNG NẠP TIỀN ===== -->
-    <div class="deposit-section" id
+    // Mở/đóng Sidebar
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.add('show');
+        document.getElementById('sidebarOverlay').classList.add('show');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('show');
+        document.getElementById('sidebarOverlay').classList.remove('show');
+    }
+</script>
+
+</body>
+</html>
