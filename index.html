@@ -3,227 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROBUXVNG — Nạp Robux Chính Hãng</title>
+    <title>robuxvng.net - Nạp Roblox VNG</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
-        body{background:#0f172a;color:#fff;min-height:100vh;padding:16px;padding-bottom:90px;}
-        .container{max-width:480px;margin:0 auto;}
-        .step-card{background:#1e293b;border-radius:16px;padding:24px;margin-bottom:20px;}
-        .step-title{font-size:18px;font-weight:600;margin-bottom:16px;color:#f1f5f9;}
-        .type-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
-        .type-btn{padding:14px 10px;border-radius:10px;border:none;font-size:15px;font-weight:500;cursor:pointer;transition:0.2s;}
-        .type-btn.active{background:#ef4444;color:white;}
-        .type-btn.inactive{background:#334155;color:#cbd5e1;}
-        .input-field{width:100%;padding:14px 16px;border-radius:8px;border:none;background:#334155;color:white;font-size:15px;margin-bottom:12px;}
-        .confirm-btn{width:100%;padding:14px;border-radius:8px;border:none;background:#22c55e;color:white;font-size:16px;font-weight:600;cursor:pointer;}
-        .packages-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-        .package-card{background:#1e293b;border-radius:12px;padding:20px 12px;text-align:center;cursor:pointer;border:2px solid transparent;}
-        .package-card.selected{border-color:#f97316;background:#263240;}
-        .package-robux{font-size:20px;font-weight:700;color:#f1f5f9;margin-bottom:8px;}
-        .package-name{font-size:14px;color:#94a3b8;margin-bottom:8px;}
-        .package-price{font-size:18px;font-weight:700;color:#f97316;}
-        .add-btn{width:36px;height:36px;border-radius:6px;border:none;background:#f97316;color:white;font-size:20px;font-weight:bold;cursor:pointer;margin-top:10px;}
-        .checkout-bar{position:fixed;bottom:0;left:0;right:0;background:#1e293b;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #334155;}
-        .cart-icon{display:flex;align-items:center;gap:8px;}
-        .cart-icon span{background:#f97316;padding:6px 12px;border-radius:8px;font-weight:600;}
-        .next-btn{padding:12px 24px;border-radius:8px;border:none;background:#475569;color:#94a3b8;font-size:15px;font-weight:600;}
-        .next-btn.active{background:#f97316;color:white;cursor:pointer;}
-        .hidden-step{display:none;}
-        .back-link{color:#60a5fa;font-size:14px;cursor:pointer;display:inline-block;margin-bottom:16px;}
-        .confirm-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #334155;font-size:15px;}
-        .confirm-row.total{border-bottom:none;font-size:18px;font-weight:700;color:#f97316;padding-top:12px;}
-        .payment-option{padding:14px;border-radius:10px;border:2px solid #334155;margin-bottom:12px;cursor:pointer;display:flex;align-items:center;gap:10px;}
-        .payment-option.selected{border-color:#f97316;background:rgba(249,115,22,0.08);}
-        .radio-circle{width:20px;height:20px;border-radius:50%;border:2px solid #64748b;position:relative;flex-shrink:0;}
-        .payment-option.selected .radio-circle::after{content:'';width:10px;height:10px;background:#f97316;border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
-        .qr-box{text-align:center;padding:20px;background:white;border-radius:12px;margin:16px 0;}
-        .qr-box img{width:240px;height:auto;}
-        .form-field{margin-bottom:16px;}
-        .form-field label{display:block;font-size:14px;color:#94a3b8;margin-bottom:8px;}
-        .form-field select,.form-field input{width:100%;padding:12px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:white;font-size:15px;outline:none;}
-        .submit-btn{width:100%;padding:14px;border-radius:8px;border:none;background:#f97316;color:white;font-size:16px;font-weight:600;cursor:pointer;margin-top:8px;}
-        .success-msg{background:rgba(34,197,94,0.1);border:1px solid #22c55e;color:#86efac;padding:16px;border-radius:8px;text-align:center;margin-top:16px;display:none;}
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;}
+        body {background: #0f172a; min-height: 100vh; max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 80px;}
+
+        .card {background: #ffffff; border-radius: 16px; padding: 22px; margin-bottom: 16px;}
+        .step-title {font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 18px;}
+
+        /* ===== BƯỚC 1 ===== */
+        .server-row {display: flex; gap: 10px; margin-bottom: 16px;}
+        .server-btn {flex: 1; padding: 12px 10px; border-radius: 10px; border: none; font-size: 15px; font-weight: 500; cursor: pointer; transition: 0.2s;}
+        .server-btn.vng {background: #ef4444; color: #ffffff;}
+        .server-btn.global {background: #f1f5f9; color: #475569;}
+        
+        .input-wrap {position: relative; margin-bottom: 12px;}
+        .input-icon {position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #94a3b8;}
+        .input-field {width: 100%; padding: 14px 16px 14px 48px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 16px; background: #fafafa;}
+        .input-field:focus {outline: none; border-color: #ef4444; background: #fff;}
+        
+        .error-text {color: #ef4444; font-size: 14px; margin: 10px 0; display: none;}
+        .btn-primary {width: 100%; padding: 14px; background: linear-gradient(90deg, #ef4444, #f97316); color: #ffffff; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s;}
+        .btn-primary:disabled {background: #d1d5db; cursor: not-allowed;}
+
+        /* ===== BƯỚC 2 — 2 CỘT ĐỀU NHAU ===== */
+        .packages-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 14px;}
+        .package-card {background: #f8fafc; border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.25s ease;}
+        .package-card.selected {border-color: #ff8c42; background: #fff7f0; box-shadow: 0 0 0 1px #ff8c42;}
+        
+        .pack-img {width: 100%; height: 100px; background: linear-gradient(135deg, #1a1c2c, #2d1b4e); border-radius: 10px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: bold;}
+        .pack-name {font-size: 15px; color: #334155; margin-bottom: 8px;}
+        .pack-price {font-size: 18px; font-weight: 700; color: #f97316; margin-bottom: 10px;}
+        
+        .add-btn {width: 36px; height: 36px; background: #ff8c42; color: #fff; border: none; border-radius: 6px; font-size: 20px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;}
+
+        /* ===== BƯỚC 4 ===== */
+        .info-row {display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #e5e7eb; font-size: 15px; color: #4b5563;}
+        .info-row.total {border-bottom: none; font-size: 20px; font-weight: 700; color: #ef4444; padding-top: 12px;}
+        
+        .pay-label {font-size: 15px; color: #6b7280; margin: 22px 0 12px;}
+        .pay-option {display: flex; align-items: center; gap: 12px; padding: 16px; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; background: #fafafa; transition: 0.2s;}
+        .pay-option.selected {border-color: #ef4444; background: #fef2f2;}
+        .radio-dot {width: 20px; height: 20px; border: 2px solid #d1d5db; border-radius: 50%; position: relative; flex-shrink: 0;}
+        .pay-option.selected .radio-dot::after {content: ''; position: absolute; width: 10px; height: 10px; background: #ef4444; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%);}
+        
+        .btn-pay {width: 100%; padding: 16px; background: #d1d5db; color: #9ca3af; border: none; border-radius: 10px; font-size: 17px; font-weight: 600; margin-top: 18px; cursor: not-allowed; transition: all 0.3s;}
+        .btn-pay.active {background: linear-gradient(90deg, #ef4444, #f97316); color: #ffffff; cursor: pointer;}
+
+        /* ===== MODAL QR ===== */
+        .modal {position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px;}
+        .modal.show {display: flex;}
+        .modal-card {background: #ffffff; border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 350px; text-align: center;}
+        .modal-title {font-size: 19px; font-weight: 700; color: #1e293b; margin-bottom: 18px;}
+        .qr-img-box {width: 250px; height: 250px; margin: 0 auto 16px; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #fff;}
+        .qr-img-box img {width: 100%; height: 100%; object-fit: contain;}
+        .amount-big {font-size: 30px; font-weight: 800; color: #ef4444; margin-bottom: 16px;}
+        .guide-text {font-size: 14px; color: #6b7280; line-height: 1.7; margin-bottom: 24px;}
+        .guide-text strong {color: #1e293b;}
+        .btn-close-modal {background: #ef4444; color: #fff; border: none; padding: 13px 32px; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;}
+
+        /* ===== TỔNG TIỀN & NÚT TIẾP TỤC ===== */
+        .bottom-bar {position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); max-width: 480px; margin: 0 auto;}
+        .total-left {display: flex; align-items: center; gap: 10px;}
+        .cart-icon {width: 40px; height: 40px; background: #ff7a00; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px;}
+        .total-text {font-size: 16px; font-weight: 600; color: #333;}
+        .total-num {font-size: 14px; color: #666;}
+        .continue-btn {padding: 12px 24px; background: #d1d5db; color: #9ca3af; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: not-allowed; transition: 0.3s;}
+        .continue-btn.active {background: #ff7a00; color: #fff; cursor: pointer;}
     </style>
 </head>
 <body>
-    <div class="container">
-        <div id="step1">
-            <div class="step-card">
-                <h2 class="step-title">1. Tra cứu tên tài khoản</h2>
-                <div class="type-buttons">
-                    <button class="type-btn active" id="btnVng" onclick="switchType('vng')">🔒 Roblox VNG</button>
-                    <button class="type-btn inactive" id="btnGlobal" onclick="switchType('global')">🌐 Quốc tế</button>
-                </div>
-                <input type="text" class="input-field" id="username" placeholder="Nhập tên tài khoản...">
-                <button class="confirm-btn" onclick="goToStep2()">Xác nhận tài khoản</button>
-            </div>
+
+<div class="card">
+    <div class="step-title">1. Tra cứu tên tài khoản (username)</div>
+    
+    <div class="server-row">
+        <button class="server-btn vng" id="svVNG" onclick="switchSvr('vng')">🔒 Roblox VNG</button>
+        <button class="server-btn global" id="svGL" onclick="switchSvr('global')">🌐 Roblox Quốc tế</button>
+    </div>
+    
+    <div class="input-wrap">
+        <span class="input-icon">👤</span>
+        <input type="text" class="input-field" id="username" placeholder="Nhập tên tài khoản...">
+    </div>
+    
+    <div class="error-text" id="errMsg">❌ Vui lòng nhập tên tài khoản hợp lệ</div>
+    <button class="btn-primary" id="btnCheck" onclick="checkAcc()">Xác nhận tài khoản</button>
+</div>
+
+<div class="card">
+    <div class="step-title">2. Chọn gói</div>
+    
+    <div class="packages-grid">
+        <!-- Gói 1 -->
+        <div class="package-card" id="p1">
+            <div class="pack-img">400 + 100</div>
+            <div class="pack-name">Gói 500 Robux</div>
+            <div class="pack-price">70.000 VND</div>
+            <button class="add-btn" onclick="selectPackage(1)">+</button>
         </div>
 
-        <div id="step2" class="hidden-step">
-            <span class="back-link" onclick="goToStep1()">← Quay lại</span>
-            <div class="step-card">
-                <h2 class="step-title">2. Chọn gói</h2>
-                <div class="packages-grid">
-                    <div class="package-card" data-name="Gói 500 Robux" data-price="70000" onclick="selectPackage(this)">
-                        <div class="package-robux">500</div>
-                        <div class="package-name">Gói 500</div>
-                        <div class="package-price">70.000đ</div>
-                        <button class="add-btn" onclick="event.stopPropagation();addToCart('Gói 500 Robux',70000)">+</button>
-                    </div>
-                    <div class="package-card" data-name="Gói 1000 Robux" data-price="140000" onclick="selectPackage(this)">
-                        <div class="package-robux">1.000</div>
-                        <div class="package-name">Gói 1000</div>
-                        <div class="package-price">140.000đ</div>
-                        <button class="add-btn" onclick="event.stopPropagation();addToCart('Gói 1000 Robux',140000)">+</button>
-                    </div>
-                    <div class="package-card" data-name="Gói 2000 Robux" data-price="280000" onclick="selectPackage(this)">
-                        <div class="package-robux">2.000</div>
-                        <div class="package-name">Gói 2000</div>
-                        <div class="package-price">280.000đ</div>
-                        <button class="add-btn" onclick="event.stopPropagation();addToCart('Gói 2000 Robux',280000)">+</button>
-                    </div>
-                    <div class="package-card" data-name="Gói 5250 Robux" data-price="700000" onclick="selectPackage(this)">
-                        <div class="package-robux">5.250</div>
-                        <div class="package-name">Gói 5250</div>
-                        <div class="package-price">700.000đ</div>
-                        <button class="add-btn" onclick="event.stopPropagation();addToCart('Gói 5250 Robux',700000)">+</button>
-                    </div>
-                    <div class="package-card" data-name="Gói 11000 Robux" data-price="1400000" onclick="selectPackage(this)">
-                        <div class="package-robux">11.000</div>
-                        <div class="package-name">Gói 11000</div>
-                        <div class="package-price">1.400.000đ</div>
-                        <button class="add-btn" onclick="event.stopPropagation();addToCart('Gói 11000 Robux',1400000)">+</button>
-                    </div>
-                    <div class="package-card" data-name="Gói 24000 Robux" data-price="2800000" onclick="selectPackage(this)">
-                        <div class="package-robux">24.000</div>
-                        <div class="package-name">Gói 24000</div>
-                        <div class="package-price">2.800.000đ</div>
-                        <button class="add-btn" onclick="event.stopPropagation();addToCart('Gói 24000 Robux',2800000)">+</button>
-                    </div>
-                </div>
-            </div>
+        <!-- Gói 2 -->
+        <div class="package-card" id="p2">
+            <div class="pack-img">800 + 200</div>
+            <div class="pack-name">Gói 1000 Robux</div>
+            <div class="pack-price">140.000 VND</div>
+            <button class="add-btn" onclick="selectPackage(2)">+</button>
         </div>
 
-        <div id="step3" class="hidden-step">
-            <span class="back-link" onclick="goToStep2()">← Quay lại</span>
-            <div class="step-card">
-                <h2 class="step-title">3. Xác nhận thông tin</h2>
-                <div class="confirm-row"><span>Tên tài khoản:</span><span id="cfUsername">-</span></div>
-                <div class="confirm-row"><span>Gói đã chọn:</span><span id="cfPackage">-</span></div>
-                <div class="confirm-row"><span>Tổng tiền:</span><span id="cfTotal">0đ</span></div>
-            </div>
-            <div class="step-card">
-                <h2 class="step-title">Thanh toán</h2>
-                <div class="payment-option selected" id="payQR" onclick="choosePayment('qr')">
-                    <div class="radio-circle"></div>
-                    <span>📱 Quét mã QR</span>
-                </div>
-                <div class="payment-option" id="payCard" onclick="choosePayment('card')">
-                    <div class="radio-circle"></div>
-                    <span>💳 Thẻ Cào</span>
-                </div>
+        <!-- Gói 3 -->
+        <div class="package-card" id="p3">
+            <div class="pack-img">1.700 + 300</div>
+            <div class="pack-name">Gói 2000 Robux</div>
+            <div class="pack-price">280.000 VND</div>
+            <button class="add-btn" onclick="selectPackage(3)">+</button>
+        </div>
 
-                <div id="qrSection">
-                    <div class="qr-box"><img src="https://i.postimg.cc/v84NFSg4/58d822dfc0984ac8bb15b30cc278627b.jpg" alt="QR Code"></div>
-                    <p style="text-align:center;color:#94a3b8">Nội dung: <strong id="qrNote">ROBUXVNG</strong></p>
-                    <button class="submit-btn" onclick="sendQR()">✅ Đã thanh toán</button>
-                    <div class="success-msg" id="successQR">✅ Ghi nhận thành công!</div>
-                </div>
+        <!-- Gói 4 -->
+        <div class="package-card" id="p4">
+            <div class="pack-img">4.500 + 750</div>
+            <div class="pack-name">Gói 5250 Robux</div>
+            <div class="pack-price">700.000 VND</div>
+            <button class="add-btn" onclick="selectPackage(4)">+</button>
+        </div>
 
-                <div id="cardSection" style="display:none;margin-top:20px">
-                    <div class="form-field">
-                        <label>Nhà mạng</label>
-                        <select id="telco">
-                            <option value="">-- Chọn nhà mạng --</option>
-                            <option>Viettel</option>
-                            <option>Vinaphone</option>
-                            <option>Mobifone</option>
-                            <option>Vietnamobile</option>
-                        </select>
-                    </div>
-                    <div class="form-field">
-                        <label>Mệnh giá</label>
-                        <select id="cardValue">
-                            <option value="">-- Chọn mệnh giá --</option>
-                            <option>10.000đ</option>
-                            <option>20.000đ</option>
-                            <option>30.000đ</option>
-                            <option>50.000đ</option>
-                            <option>100.000đ</option>
-                            <option>200.000đ</option>
-                            <option>300.000đ</option>
-                            <option>500.000đ</option>
-                        </select>
-                    </div>
-                    <div class="form-field">
-                        <label>Số Seri</label>
-                        <input type="text" id="cardSeri" placeholder="Nhập số seri">
-                    </div>
-                    <div class="form-field">
-                        <label>Mã thẻ</label>
-                        <input type="text" id="cardCode" placeholder="Nhập mã thẻ">
-                    </div>
-                    <button class="submit-btn" onclick="sendCard()">📤 Gửi thông tin thẻ</button>
-                    <div class="success-msg" id="successCard">✅ Gửi thành công! Trang sẽ reset...</div>
-                </div>
-            </div>
+        <!-- Gói 5 -->
+        <div class="package-card" id="p5">
+            <div class="pack-img">10.000 + 1.000</div>
+            <div class="pack-name">Gói 11000 Robux</div>
+            <div class="pack-price">1.400.000 VND</div>
+            <button class="add-btn" onclick="selectPackage(5)">+</button>
+        </div>
+
+        <!-- Gói 6 -->
+        <div class="package-card" id="p6">
+            <div class="pack-img">22.500 + 1.500</div>
+            <div class="pack-name">Gói 24000 Robux</div>
+            <div class="pack-price">2.800.000 VND</div>
+            <button class="add-btn" onclick="selectPackage(6)">+</button>
         </div>
     </div>
+</div>
 
-    <div class="checkout-bar">
-        <div class="cart-icon"><span id="cartQty">0</span> Gói</div>
-        <button class="next-btn" id="nextBtn" onclick="goToStep3()">Tiếp tục ></button>
+<div class="card">
+    <div class="step-title">4. Xác nhận thông tin</div>
+    
+    <div class="info-row"><span>Tên tài khoản:</span><span id="dispUser">—</span></div>
+    <div class="info-row"><span>Gói đã chọn:</span><span id="dispPack">—</span></div>
+    <div class="info-row"><span>Số lượng:</span><span id="dispQty">—</span></div>
+    <div class="info-row"><span>Chi tiết thanh toán:</span><span id="dispDetail">0 VNĐ</span></div>
+    <div class="info-row total"><span>Tổng thanh toán:</span><span id="dispTotal">0 VNĐ</span></div>
+    
+    <div class="pay-label">Phương thức thanh toán</div>
+    <div class="pay-option selected" id="payOption">
+        <div class="radio-dot"></div>
+        <span>📱 Quét mã QR (Momo/VietQR/Napas)</span>
     </div>
+</div>
 
-    <script>
-        let username='',accountType='vng',selectedPackage='',selectedPrice=0,qty=1,paymentMethod='qr';
+<!-- ===== THANH TOÁN NGAY Ở ĐÁY ===== -->
+<div class="bottom-bar">
+    <div class="total-left">
+        <div class="cart-icon">🛒</div>
+        <div>
+            <div class="total-text">Tạm tính</div>
+            <div class="total-num" id="bottomTotal">0 VND</div>
+        </div>
+    </div>
+    <button class="continue-btn" id="btnContinue" onclick="openModal()">Tiếp tục &gt;</button>
+</div>
 
-        function switchType(type){
-            accountType=type;
-            document.getElementById('btnVng').className=type==='vng'?'type-btn active':'type-btn inactive';
-            document.getElementById('btnGlobal').className=type==='global'?'type-btn active':'type-btn inactive';
-        }
-        function goToStep2(){
-            username=document.getElementById('username').value.trim();
-            if(!username){alert('Vui lòng nhập tên tài khoản!');return;}
-            document.getElementById('step1').classList.add('hidden-step');
-            document.getElementById('step2').classList.remove('hidden-step');
-        }
-        function goToStep1(){
-            document.getElementById('step2').classList.add('hidden-step');
-            document.getElementById('step3').classList.add('hidden-step');
-            document.getElementById('step1').classList.remove('hidden-step');
-            resetCart();
-        }
-        function selectPackage(card){
-            document.querySelectorAll('.package-card').forEach(c=>c.classList.remove('selected'));
-            card.classList.add('selected');
-        }
-        function addToCart(name,price){
-            selectedPackage=name;
-            selectedPrice=price;
-            document.getElementById('cartQty').innerText=qty;
-            document.getElementById('nextBtn').classList.add('active');
-        }
-        function resetCart(){
-            selectedPackage='';selectedPrice=0;
-            document.getElementById('cartQty').innerText='0';
-            document.getElementById('nextBtn').classList.remove('active');
-            document.querySelectorAll('.package-card').forEach(c=>c.classList.remove('selected'));
-        }
-        function goToStep3(){
-            if(!selectedPackage){alert('Vui lòng chọn gói trước!');return;}
-            document.getElementById('step2').classList.add('hidden-step');
-            document.getElementById('step3').classList.remove('hidden-step');
-            document.getElementById('cfUsername').innerText=username+' ('+(accountType==='vng'?'VNG':'Quốc tế')+')';
-            document.getElementById('cfPackage').innerText=selectedPackage;
-            document.getElementById('cfTotal').innerText=selectedPrice.toLocaleString()+'đ';
-            document.getElementById('qrNote').innerText='ROBUXVNG - '+username+' - '+selectedPrice.toLocaleString()+'đ';
-        }
-        function choosePayment(mode){
-            paymentMethod=mode;
-            document.getElementById('payQR').classList.toggle('selected',mode==='qr');
-            document.getElementById('payCard').classList.toggle('selected',mode==='card');
-            document.getElementById('qrSection').style.display=mode==='qr'?'block':'none';
-            document.getElementById('cardSection').style.display=mode==='card'?'block':'none';
-        }
+<!-- ===== MODAL QR ===== -->
+<div class="modal" id="qrModal">
+    <div class="modal-card">
+        <div class="modal-title">Quét mã QR để thanh toán</div>
+        <div class="qr-img-box">
+            <img src="https://i.postimg.cc/v84NFSg4/58d822dfc0984ac8bb15b30cc278627b.jpg" alt="QR Thanh toán">
+        </div>
+        <div class="amount-big" id="modalAmt">0 VNĐ</div>
+        <div class="guide-text">
+            Mở ứng dụng ngân hàng / Momo trên điện thoại<br>
+            → Quét mã QR bên trên để chuyển khoản<br>
+            → Nhập đúng số tiền hiển thị bên dưới<br>
+            → Ghi chú nội dung chuyển khoản: <strong id="noteName">—</strong><br>
+            → Sau khi chuyển tiền, vui lòng chờ vài phút để được nạp Robux
+        </div>
+        <button class="btn-close-modal" onclick="closeModal()">Đã thanh toán ✓</button>
+    </div>
+</div>
+
+<script>
+// === DỮ LIỆU GÓI ĐÚNG NHƯ ẢNH ===
+let accName = '';
+let accValid = false;
+let selectedID = null;
+let quantities = {1:1, 2:1, 3:1, 4:1, 5:1, 6:1};
+const packages = {
+    1: {name: 'Gói 500 Robux', price: 70000},
+    2: {name: 'Gói 1000 Robux', price: 140000},
+    3: {name: 'Gói 2000 Robux', price: 280000},
+    4: {name: 'Gói 5250 Robux', price: 700000},
+    5: {name: 'Gói 11000 Robux', price: 1400000},
+    6: {name: 'Gói 24000 Robux', price: 2800000}
+};
+
+function switchSvr(type) {
+    const v = document.getElementById('svVNG');
+    const g = document.getElementById('svGL');
+    if (type === 'vng') {
+        v.style.background = '#ef4444'; v.style.color = '#fff';
+        g.style.background = '#f1f5f9'; g.style.color = '#475569';
+    } else {
+        g.style.background = '#ef4444'; g.style.color = '#fff';
+        v.style.background = '#f1f5f9'; v.style.color = '#475569';
+    }
+}
+
+function checkAcc() {
+    const val = document.getElementById('username').value.trim();
+    if (val.length < 2) {
+        document.getElementById('errMsg').style.display = 'block';
+        return;
+    }
+    document.getElementById('errMsg').style.display = 'none';
+    accName = val;
+    accValid = true;
+    document.getElementById('dispUser').textContent = val;
+    recalc();
+}
+
+function selectPackage(id) {
+    document.querySelectorAll('.package-card').forEach(p => p.classList.remove('selected'));
+    document.getElementById('p'+id).classList.add('selected');
+    selectedID = id;
+    document.getElementById('dispPack').textContent = packages[id].name;
+    document.getElementById('dispQty').textContent = quantities[id];
+    recalc();
+}
+
+function recalc() {
+    if (!accValid || !selectedID) {
+        document.getElementById('dispDetail').textContent = '0 VNĐ';
+        document.getElementById('dispTotal').textContent = '0 VNĐ';
+        document.getElementById('bottomTotal').textContent = '0 VND';
+        document.getElementById('btnContinue').classList.remove('active');
+        return;
+    }
+    const total = packages[selectedID].price * quantities[selectedID];
+    document.getElementById('dispDetail').textContent = 
+        packages[selectedID].price.toLocaleString('vi-VN') + 'đ × ' + quantities[selectedID] + ' gói';
+    document.getElementById('dispTotal').textContent = total.toLocaleString('vi-VN') + ' VNĐ';
+    
+    // === CHỈ SỬA PHẦN TẠM TÍNH Ở ĐÁY ===
+    if (quantities[selectedID] > 1) {
+        document.getElementById('bottomTotal').textContent =
+            quantities[selectedID] + ' × ' +
+            packages[selectedID].price.toLocaleString('vi-VN') +
+            'đ = ' + total.toLocaleString('vi-VN') + ' VND';
+    } else {
+        document.getElementById('bottomTotal').textContent =
+            total.toLocaleString('vi-VN') + ' VND';
+    }
+    
+    document.getElementById('modalAmt').textContent = total.toLocaleString('vi-VN') + ' VNĐ';
+    document.getElementById('noteName').textContent = accName;
+    document.getElementById('btnContinue').classList.add('active');
+}
+
+function openModal() {
+    if (!accValid) {
+        alert('⚠️ Vui lòng nhập tên tài khoản trước!');
+        return;
+    }
+    if (!selectedID) {
+        alert('⚠️ Vui lòng chọn gói Robux!');
+        return;
+    }
+    document.getElementById('qrModal').classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('qrModal').classList.remove('show');
+}
+
+document.getElementById('qrModal').onclick = function(e) {
+    if (e.target === this) closeModal();
+};
+</script>
+
+</body>
+</html>
