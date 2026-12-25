@@ -510,5 +510,89 @@ document.addEventListener('DOMContentLoaded',function(){
   };
 });
 </script>
+<!-- MÀN HÌNH ĐANG XỬ LÝ - 5 GIÂY -->
+<style>
+.proc-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999;justify-content:center;align-items:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:20px;}
+.proc-modal-box{background:#fff;border-radius:24px;width:100%;max-width:400px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.2);}
+.proc-top-section{background:linear-gradient(180deg,#f8f9fa,#fff);padding:24px 20px 20px;text-align:center;}
+.proc-icon-wrap{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+.proc-icon{width:32px;height:32px;color:#ff9500;animation:procPulse 1.5s ease-in-out infinite;}
+.proc-title{font-size:20px;font-weight:700;color:#ff9500;margin:0 0 16px;}
+.proc-info-group{text-align:left;background:#f5f5f7;border-radius:12px;padding:14px;}
+.proc-info-row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;}
+.proc-info-row span:first-child{color:#888;}.proc-info-row span:last-child{font-weight:500;color:#333;}
+.proc-divider{border-bottom:1px dashed #ddd;margin:6px 0;}
+.proc-package-section{padding:0 20px 16px;text-align:center;}
+.proc-package-img{width:180px;height:auto;margin:12px 0;display:none;}
+.proc-package-name{font-weight:600;font-size:15px;color:#333;}
+.proc-bonus{color:#34c759;font-weight:500;font-size:14px;}
+.proc-details-section{padding:0 20px 20px;}
+.proc-detail-row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;}
+.proc-detail-row span:first-child{color:#777;}.proc-detail-row span:last-child{font-weight:500;color:#333;}
+.proc-detail-row .proc-amount{color:#e53935;font-weight:700;}
+.proc-detail-row .proc-bonus-text{color:#34c759;font-weight:600;}
+.proc-detail-divider{border-bottom:1px dashed #eee;margin:4px 0 8px;}
+.proc-btn{width:calc(100% - 40px);margin:0 20px 24px;padding:16px;background:linear-gradient(90deg,#e84c3d,#d32f2f);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:default;}
+.proc-note{text-align:center;font-size:12px;color:#aaa;padding-bottom:24px;}
+@keyframes procPulse{0%{opacity:1;}50%{opacity:0.5;}100%{opacity:1;}}
+</style>
+
+<div id="procModal" class="proc-modal-overlay">
+  <div class="proc-modal-box">
+    <div class="proc-top-section">
+      <div class="proc-icon-wrap">
+        <svg class="proc-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <h2 class="proc-title">ĐANG XỬ LÝ GIAO DỊCH</h2>
+      <div class="proc-info-group">
+        <div class="proc-info-row"><span>Máy chủ</span><span>Server-1</span></div>
+        <div class="proc-divider"></div>
+        <div class="proc-info-row"><span>ID nhân vật</span><span id="procPlayerId">—</span></div>
+        <div class="proc-info-row"><span>Nhân vật</span><span id="procPlayerName">—</span></div>
+      </div>
+    </div>
+    <div class="proc-package-section">
+      <img id="procPackageImg" class="proc-package-img" src="" alt="Gói Robux">
+      <div class="proc-package-name" id="procPackageName">—</div>
+      <div class="proc-bonus" id="procBonus">+0 Robux</div>
+    </div>
+    <div class="proc-details-section">
+      <div class="proc-detail-row"><span>Tổng thanh toán</span><span id="procTotal" class="proc-amount">0 VND</span></div>
+      <div class="proc-detail-row"><span>Tên gói nạp</span><span id="procPackage">—</span></div>
+      <div class="proc-detail-row"><span>🎁 Bonus</span><span id="procBonus2" class="proc-bonus-text">+0 Robux</span></div>
+      <div class="proc-detail-row"><span>Số lượng</span><span>x1</span></div>
+      <div class="proc-detail-row"><span>Mã giao dịch</span><span id="procTxn">—</span></div>
+      <div class="proc-detail-row"><span>Phương thức thanh toán</span><span id="procPayMethod">—</span></div>
+      <div class="proc-detail-row"><span>Thời gian giao dịch</span><span id="procTime">—</span></div>
+    </div>
+    <button class="proc-btn">Đang Xử Lý</button>
+    <p class="proc-note">Vui lòng chờ trong giây lát...</p>
+  </div>
+</div>
+
+<script>
+function generateTxnId(){const d=new Date();return 'TXN'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+('0'+d.getHours()).slice(-2)+('0'+d.getMinutes()).slice(-2)+('0'+d.getSeconds()).slice(-2)+Math.floor(Math.random()*10000).toString().padStart(4,'0');}
+function showProcessingModal(packageName,amount,bonus,payMethod,playerName,packageImg){
+  const d=new Date(),txn=generateTxnId();
+  document.getElementById('procPlayerId').textContent=playerName||'Khách hàng';
+  document.getElementById('procPlayerName').textContent=playerName||'Khách hàng';
+  document.getElementById('procPackageName').textContent=packageName;
+  document.getElementById('procBonus').textContent='+'+bonus+' Robux';
+  document.getElementById('procTotal').textContent=amount.toLocaleString('vi-VN')+' VND';
+  document.getElementById('procPackage').textContent=packageName;
+  document.getElementById('procBonus2').textContent='+'+bonus+' Robux';
+  document.getElementById('procTxn').textContent=txn;
+  document.getElementById('procPayMethod').textContent=payMethod;
+  document.getElementById('procTime').textContent=d.toLocaleString('vi-VN');
+  const imgEl=document.getElementById('procPackageImg');
+  packageImg?(imgEl.src=packageImg,imgEl.style.display='block'):imgEl.style.display='none';
+  document.getElementById('procModal').style.display='flex';
+  setTimeout(()=>{document.getElementById('procModal').style.display='none';alert('✅ Thông tin đã gửi! Vui lòng chờ shop xác nhận trong vài phút nhé!');},5000);
+}
+window.showQRProcessing=function(packageName,amount,bonus,playerName,imgUrl){showProcessingModal(packageName,amount,bonus,'Quét mã QR',playerName,imgUrl);};
+window.showCardProcessing=function(telco,amount,playerName){showProcessingModal('Nạp Robux bằng thẻ cào',amount,'0','Thẻ cào - '+telco,playerName,'');};
+</script>
 </body>
 </html>
