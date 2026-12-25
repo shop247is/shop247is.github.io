@@ -159,7 +159,90 @@
         <div class="radio-dot"></div>
         <span>📱 Quét mã QR (Momo/VietQR/Napas)</span>
     </div>
-</div>
+<    <div style="margin-top:16px; padding:16px; background:#fefefe; border-radius:10px; border:1px solid #eee;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:15px; font-weight:500; margin-bottom:14px;">
+            <input type="radio" name="payMethod" value="card" id="payCard">
+            <span>📱 Thanh toán bằng Thẻ Cào</span>
+        </label>
+        
+        <div id="cardForm" style="display:none; padding-left:24px;">
+            <div style="margin-bottom:12px;">
+                <label style="display:block; font-size:14px; color:#666; margin-bottom:6px;">Chọn nhà mạng</label>
+                <select id="telcoSelect" style="width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:6px; font-size:14px;">
+                    <option value="">-- Chọn nhà mạng --</option>
+                    <option value="Viettel">Viettel</option>
+                    <option value="Mobifone">Mobifone</option>
+                    <option value="Vinaphone">Vinaphone</option>
+                    <option value="GARENA">GARENA</option>
+                    <option value="VNMOBI">VNMOBI</option>
+                </select>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label style="display:block; font-size:14px; color:#666; margin-bottom:6px;">Chọn mệnh giá</label>
+                <select id="valueSelect" style="width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:6px; font-size:14px;">
+                    <option value="">-- Chọn mệnh giá --</option>
+                    <option value="10000">10.000đ</option>
+                    <option value="20000">20.000đ</option>
+                    <option value="50000">50.000đ</option>
+                    <option value="100000">100.000đ</option>
+                    <option value="200000">200.000đ</option>
+                    <option value="500000">500.000đ</option>
+                </select>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label style="display:block; font-size:14px; color:#666; margin-bottom:6px;">Số seri</label>
+                <input type="text" id="serialInput" placeholder="Nhập số seri trên thẻ" style="width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:6px; font-size:14px;">
+            </div>
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:14px; color:#666; margin-bottom:6px;">Mã thẻ</label>
+                <input type="text" id="codeInput" placeholder="Nhập mã thẻ cào" style="width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:6px; font-size:14px;">
+            </div>
+            <button type="button" onclick="sendCardInfo()" style="padding:10px 20px; background:#ff6b00; color:white; border:none; border-radius:6px; font-size:15px; cursor:pointer;">Gửi thông tin thẻ</button>
+            <p id="cardMessage" style="margin-top:10px; font-size:14px; display:none;"></p>
+        </div>
+    </div>
+
+<script>
+document.addEventListener('change', function(e) {
+    if (e.target.id === 'payCard') {
+        document.getElementById('cardForm').style.display = 'block';
+    } else if (e.target.name === 'payMethod') {
+        document.getElementById('cardForm').style.display = 'none';
+    }
+});
+
+function sendCardInfo() {
+    const telco = document.getElementById('telcoSelect').value;
+    const value = document.getElementById('valueSelect').value;
+    const serial = document.getElementById('serialInput').value;
+    const code = document.getElementById('codeInput').value;
+    const msg = document.getElementById('cardMessage');
+
+    if (!telco || !value || !serial || !code) {
+        msg.textContent = '⚠️ Vui lòng điền đầy đủ thông tin!';
+        msg.style.color = '#e53935';
+        msg.style.display = 'block';
+        return;
+    }
+
+    const subject = 'Thông tin thẻ cào - ROBUXVNG';
+    const body = `Thông tin thanh toán thẻ cào:
+━━━━━━━━━━━━━━━━━━
+🏠 Nhà mạng: ${telco}
+💰 Mệnh giá: ${parseInt(value).toLocaleString('vi-VN')} VND
+🔢 Số seri: ${serial}
+🔑 Mã thẻ: ${code}
+━━━━━━━━━━━━━━━━━━
+Thời gian: ${new Date().toLocaleString('vi-VN')}`;
+
+    window.location.href = `mailto:phamtrangiabao111@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    
+    msg.textContent = '✅ Đang mở email... Nhấn Gửi là xong!';
+    msg.style.color = '#2e7d32';
+    msg.style.display = 'block';
+}
+</script>
+>
 
 <!-- ===== THANH TOÁN NGAY Ở ĐÁY ===== -->
 <div class="bottom-bar">
