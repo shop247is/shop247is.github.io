@@ -226,87 +226,14 @@
         <button type="button" class="btn-close-modal" id="btnCloseModal">Đã thanh toán ✓</button>
     </div>
 </div>
-
 <script>
-(function () {
-    "use strict";
+document.addEventListener("click", function(e){
+  alert("CLICK OK: " + (e.target.id || e.target.className));
+}, true);
+console.log("TEST ALIVE 123");
+</script>
 
-    const WEB3FORMS_KEY = "044ee896-8ab6-46e2-9cb1-ec155deea8f7";
+</body>
+</html>
 
-    const packages = {
-        1: { name: "Gói 400 Robux", price: 50000 },
-        2: { name: "Gói 950 Robux", price: 100000 },
-        3: { name: "Gói 2000 Robux", price: 200000 },
-        4: { name: "Gói 5250 Robux", price: 500000 },
-        5: { name: "Gói 11000 Robux", price: 1000000 },
-        6: { name: "Gói 24000 Robux", price: 1500000 }
-    };
-
-    let accName = "";
-    let accValid = false;
-    let selectedID = null;
-    let serverType = "vng";
-    let payMethod = "qr";
-    let busy = false;
-
-    function $(id) {
-        return document.getElementById(id);
-    }
-
-    function fmt(n) {
-        return Number(n).toLocaleString("vi-VN");
-    }
-
-    function showMsg(text, color) {
-        const m = $("cardMessage");
-        m.textContent = text;
-        m.style.color = color || "#333";
-        m.style.display = "block";
-    }
-
-    function switchSvr(type) {
-        serverType = type;
-        const v = $("svVNG");
-        const g = $("svGL");
-
-        if (type === "vng") {
-            v.style.background = "#ef4444";
-            v.style.color = "#fff";
-            g.style.background = "#f1f5f9";
-            g.style.color = "#475569";
-        } else {
-            g.style.background = "#ef4444";
-            g.style.color = "#fff";
-            v.style.background = "#f1f5f9";
-            v.style.color = "#475569";
-        }
-    }
-
-    function checkAcc() {
-        const val = $("username").value.trim();
-
-        if (val.length < 2) {
-            $("errMsg").style.display = "block";
-            accValid = false;
-            return;
-        }
-
-        $("errMsg").style.display = "none";
-        accName = val;
-        accValid = true;
-        $("dispUser").textContent = val;
-        showMsg("✅ Đã xác nhận tài khoản: " + val, "#2e7d32");
-        recalc();
-    }
-
-    function selectPackage(id) {
-        selectedID = id;
-
-        document.querySelectorAll(".package-card").forEach(function (card) {
-            card.classList.remove("selected");
-        });
-
-        $("p" + id).classList.add("selected");
-
-        $("dispPack").textContent = packages[id].name;
-        $("dispQty").textContent = "1";
+ 
