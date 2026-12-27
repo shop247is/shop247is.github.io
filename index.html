@@ -545,8 +545,12 @@ confirmUser.addEventListener("click", async () => {
       return;
     }
 
-    if (result.name.toLowerCase() !== username.toLowerCase()) {
-      userOk.textContent = "Đã nhận! Vui lòng gửi username cho shop chờ duyệt!";
+    
+      if (result.name.toLowerCase() !== username.toLowerCase()) {
+  userOk.textContent = "Vui lòng nhập đúng username!";
+  return;
+}
+
 
       return;
     }
@@ -560,7 +564,7 @@ confirmUser.addEventListener("click", async () => {
 
   } catch (err) {
     console.error(err);
-    userOk.textContent = "Không kiểm được Roblox, vui lòng thử lại!";
+    userOk.textContent = "Đã nhận! vui lòng gửi username cho shop chờ duyệt!";
   } finally {
     checkingUser = false;
     confirmUser.disabled = false;
