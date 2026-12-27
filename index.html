@@ -5,35 +5,162 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop Robux</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
-.container{max-width:760px;margin:0 auto;padding:14px}
-.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
-h2{margin-top:0}
-label{display:block;margin-top:10px}
-input,select{width:100%;padding:14px;border:1px solid #d8d8d8;border-radius:12px;margin-top:8px;font-size:16px;background:#fff}
-button{cursor:pointer;border:none;border-radius:12px;padding:14px 18px;background:linear-gradient(90deg,#ff6a00,#ff8a1f);color:#fff;font-weight:bold;font-size:16px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.server-row,.pay-row{display:flex;gap:10px;margin-top:12px}
-.server-row button,.pay-row button{flex:1;background:#eee;color:#333}
-.server-row button.active,.pay-row button.active{background:linear-gradient(90deg,#ff6a00,#ff8a1f);color:#fff}
-.confirm-btn{width:100%;margin-top:14px}
-.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pack{border:1px solid #ececec;border-radius:16px;padding:16px;text-align:center;background:#fafafa}
-.pack h3{margin:6px 0}
-.price{color:#ff6a00;font-weight:bold;font-size:18px}
-.plus{width:48px;height:48px;border-radius:12px;font-size:26px;padding:0;margin-top:10px}
-.item{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eee}
-.item:last-child{border-bottom:none}
-.item .info{line-height:1.5}
-.remove{width:40px;height:40px;border-radius:50%;background:#eee;color:#333;font-size:22px;padding:0}
-.bottom{position:sticky;bottom:12px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f4f4;padding:12px;color:#222}
+.container{max-width:480px;margin:0 auto;padding:0 4px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+h2{font-size:22px;margin-bottom:14px}
+input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:12px;background:#fff}
+.row{display:flex;gap:12px;margin-bottom:12px}
+.row button{flex:1;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;background:#eee;color:#333;cursor:pointer}
+.row button.active{background:#ff7b00;color:#fff}
+.confirm{width:100%;padding:16px;border:none;border-radius:14px;background:#ff7b00;color:#fff;font-size:18px;font-weight:bold;cursor:pointer}
+.ok{color:#159947;margin-top:10px;font-weight:bold}
+
+.packs{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  align-items:stretch;
+}
+
+.pack{
+  background:#fff;
+  border:2px solid #eee;
+  border-radius:18px;
+  padding:14px;
+  text-align:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:100%;
+}
+
+.pack.selected{
+  border-color:#ff7b00;
+  background:#fff7ef;
+  box-shadow:0 0 0 3px rgba(255,123,0,.25);
+}
+
+.pack-img{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:14px;
+  overflow:hidden;
+  position:relative;
+  padding:0;
+  flex-shrink:0;
+}
+
+.pack-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.robux-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:#fff;
+  font-weight:bold;
+  font-size:clamp(10px, 3vw, 13px);
+  text-shadow:0 2px 4px rgba(0,0,0,.95);
+  background:rgba(0,0,0,.5);
+  padding:4px 8px;
+  border-radius:8px;
+  white-space:nowrap;
+  max-width:92%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+
+.pack h3{
+  font-size:clamp(16px, 4.8vw, 19px);
+  line-height:1.35;
+  margin:12px 0 8px;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-weight:bold;
+}
+
+.price-under{
+  font-size:clamp(17px, 5.2vw, 21px);
+  font-weight:bold;
+  color:#ff7b00;
+  margin-bottom:10px;
+  line-height:1.2;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.plus{
+  width:54px;
+  height:54px;
+  border:none;
+  border-radius:14px;
+  background:#ff7b00;
+  color:#fff;
+  font-size:28px;
+  cursor:pointer;
+  margin-top:auto;
+}
+
+#selectedList div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+#selectedList button{border:none;background:#eee;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+
+.pay-row{display:flex;gap:12px;margin-bottom:14px}
+.pay-row button{flex:1;padding:16px;border:none;border-radius:14px;font-size:18px;font-weight:bold;background:#eee;cursor:pointer}
+.pay-row button.active{background:#ff7b00;color:#fff}
+
+#qrInline{text-align:center;margin-top:14px}
+#qrInline img{width:260px;max-width:100%;height:auto}
+
+.bottom{
+  position:sticky;
+  bottom:12px;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  background:#fff;
+  border-radius:18px;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+
+.total-box{display:flex;align-items:center;gap:8px;text-align:left}
+.cart-icon{width:36px;height:36px;border-radius:10px;background:#ff7b00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.total-text{font-size:15px;line-height:1.2}
+#bottomTotal{font-size:21px;color:#ff7b00;font-weight:bold}
+#btnContinue{padding:14px 22px;border:none;border-radius:14px;background:#ff7b00;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;min-width:130px}
+#btnContinue:disabled{opacity:.55}
+
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
 .modal-box{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:440px}
-.modal-actions{display:flex;gap:10px;margin-top:16px}
-.modal-actions button{flex:1}
-#btnCloseModal{background:#eee;color:#333}
-#result{margin-top:12px;font-weight:bold}
+.modal-btns{display:flex;gap:10px;margin-top:16px}
+.modal-btns button{flex:1;padding:14px;border:none;border-radius:12px;font-weight:bold;cursor:pointer}
+#closeModal{background:#eee}
+#sendOrder{background:#ff7b00;color:#fff}
+#sendOrder:disabled{opacity:.6}
+.msg{margin-top:10px;font-weight:bold}
+.msg.ok{color:#159947}
+.msg.err{color:#d93025}
 </style>
 </head>
 <body>
@@ -41,26 +168,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   <div class="card">
     <h2>1. Đăng nhập bằng tên tài khoản</h2>
-    <label for="username">Username Roblox</label>
-    <input id="username" type="text" placeholder="Nhập username">
-    <div class="server-row">
-      <button type="button" id="svVNG" class="active">VNG</button>
-      <button type="button" id="svGL">Quốc tế</button>
+    <label>Username Roblox</label>
+    <input id="usernameInput" type="text" placeholder="Nhập username">
+    <div class="row">
+      <button type="button" id="vngBtn">VNG</button>
+      <button type="button" id="intBtn" class="active">Quốc tế</button>
     </div>
-    <button type="button" class="confirm-btn" id="btnConfirmUser">Xác nhận</button>
-    <p id="userStatus" style="color:#28a745;font-weight:bold;margin-bottom:0;"></p>
+    <button type="button" class="confirm" id="confirmUser">Xác nhận</button>
+    <div class="ok" id="userOk"></div>
   </div>
 
   <div class="card">
     <h2>2. Chọn gói</h2>
-    <div class="pack-grid">
-      <div class="pack"><h3>Gói 400 Robux</h3><div class="price">50.000 VND</div><button type="button" class="plus" data-add="1">+</button></div>
-      <div class="pack"><h3>Gói 950 Robux</h3><div class="price">100.000 VND</div><button type="button" class="plus" data-add="2">+</button></div>
-      <div class="pack"><h3>Gói 2000 Robux</h3><div class="price">200.000 VND</div><button type="button" class="plus" data-add="3">+</button></div>
-      <div class="pack"><h3>Gói 5250 Robux</h3><div class="price">500.000 VND</div><button type="button" class="plus" data-add="4">+</button></div>
-      <div class="pack"><h3>Gói 11000 Robux</h3><div class="price">1.000.000 VND</div><button type="button" class="plus" data-add="5">+</button></div>
-      <div class="pack"><h3>Gói 24000 Robux</h3><div class="price">1.500.000 VND</div><button type="button" class="plus" data-add="6">+</button></div>
-    </div>
+    <div class="packs" id="packList"></div>
   </div>
 
   <div class="card">
@@ -74,7 +194,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <button type="button" id="payQR" class="active">QR</button>
       <button type="button" id="payCard">Thẻ cào</button>
     </div>
-    <div id="cardForm" style="display:none;margin-top:14px;">
+
+    <div id="cardForm" style="display:none;">
       <select id="telcoSelect">
         <option value="">Chọn nhà mạng</option>
         <option value="Viettel">Viettel</option>
@@ -86,24 +207,29 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <option value="50000">50.000 VND</option>
         <option value="100000">100.000 VND</option>
         <option value="200000">200.000 VND</option>
-        <option value="300000">300.000 VND</option>
+        
         <option value="500000">500.000 VND</option>
-        <option value="1000000">1.000.000 VND</option>
+        
       </select>
       <input id="serialInput" type="text" placeholder="Số seri">
-          <input id="codeInput" type="text" placeholder="Mã thẻ cào">
-  </div>
+      <input id="codeInput" type="text" placeholder="Mã thẻ cào">
+    </div>
 
-  <div id="qrInline" style="margin-top:14px;text-align:center;">
-    <img src="https://i.postimg.cc/TYw1pQR6/58d822dfc0984ac8bb15b30cc278627b.jpg" style="width:220px;max-width:100%;">
-    <div>Quét mã thanh toán</div>
+    <div id="qrInline">
+      <img src="https://i.postimg.cc/TYw1pQR6/58d822dfc0984ac8bb15b30cc278627b.jpg" alt="QR">
+      <div>Quét mã thanh toán</div>
+    </div>
   </div>
-</div>
-
 
   <div class="bottom">
-    <div>Tạm tính<br><strong id="bottomTotal">0 VND</strong></div>
-    <button type="button" id="btnContinue">Tiếp tục</button>
+    <div class="total-box">
+      <div class="cart-icon">🛒</div>
+      <div class="total-text">
+        Tổng tiền<br>
+        <strong id="bottomTotal">0 VND</strong>
+      </div>
+    </div>
+    <button type="button" id="btnContinue" disabled>Tiếp tục</button>
   </div>
 
 </div>
@@ -112,256 +238,235 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="modal-box">
     <h2>Xác nhận đơn hàng</h2>
     <div id="dispUser"></div>
-    <div id="dispDetail"></div>
-    <div>Tổng tiền: <strong id="dispTotal">0 VND</strong></div>
-    <div id="result"></div>
-    <div class="modal-actions">
-      <button type="button" id="btnCloseModal">Đóng</button>
-      <button type="button" id="btnSend">Gửi yêu cầu</button>
+    <div id="dispOrder"></div>
+    <div class="msg" id="sendMsg"></div>
+    <div class="modal-btns">
+      <button type="button" id="closeModal">Đóng</button>
+      <button type="button" id="sendOrder">Gửi yêu cầu</button>
     </div>
   </div>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  "use strict";
-  console.log("SHOP READY");
+const WEB3FORMS_KEY = "044ee896-8ab6-46e2-9cb1-ec155deea8f7";
 
-  const PACKS = {
-    "1": { name: "Gói 400 Robux", price: 50000 },
-    "2": { name: "Gói 950 Robux", price: 100000 },
-    "3": { name: "Gói 2000 Robux", price: 200000 },
-    "4": { name: "Gói 5250 Robux", price: 500000 },
-    "5": { name: "Gói 11000 Robux", price: 1000000 },
-    "6": { name: "Gói 24000 Robux", price: 1500000 }
-  };
+const PACKS = [
+  { id: 1, name: "Gói 500 Robux", robux: "400", bonus: "+100", price: 50000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 2, name: "Gói 950 Robux", robux: "500", bonus: "+450", price: 100000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 3, name: "Gói 2000 Robux", robux: "1500", bonus: "+500", price: 200000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 4, name: "Gói 5250 Robux", robux: "4500", bonus: "+750", price: 500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 5, name: "Gói 11000 Robux", robux: "10000", bonus: "+1000", price: 1000000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 6, name: "Gói 24000 Robux", robux: "20000", bonus: "+4000", price: 1500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" }
+];
 
-  let username = "";
-  let server = "VNG";
-  let payMethod = "QR";
-  let userConfirmed = false;
-  let sending = false;
-  let qty = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0 };
+let username = "";
+let region = "Quốc tế";
+let payMethod = "QR";
+let selectedId = null;
+let sending = false;
 
-  function fmt(n) { return Number(n).toLocaleString("vi-VN"); }
+const usernameInput = document.getElementById("usernameInput");
+const confirmUser = document.getElementById("confirmUser");
+const userOk = document.getElementById("userOk");
+const vngBtn = document.getElementById("vngBtn");
+const intBtn = document.getElementById("intBtn");
+const packList = document.getElementById("packList");
+const selectedList = document.getElementById("selectedList");
+const bottomTotal = document.getElementById("bottomTotal");
+const btnContinue = document.getElementById("btnContinue");
+const payQR = document.getElementById("payQR");
+const payCard = document.getElementById("payCard");
+const cardForm = document.getElementById("cardForm");
+const qrInline = document.getElementById("qrInline");
+const qrModal = document.getElementById("qrModal");
+const closeModal = document.getElementById("closeModal");
+const sendOrder = document.getElementById("sendOrder");
+const sendMsg = document.getElementById("sendMsg");
+const telcoSelect = document.getElementById("telcoSelect");
+const valueSelect = document.getElementById("valueSelect");
+const serialInput = document.getElementById("serialInput");
+const codeInput = document.getElementById("codeInput");
 
-  function getTotal() {
-    let total = 0;
-    for (let id in qty) {
-      if (qty[id] > 0 && PACKS[id]) total += PACKS[id].price * qty[id];
+function fmt(n){ return n.toLocaleString("vi-VN") + " VND"; }
+
+function getTotal(){
+  if(!selectedId) return 0;
+  const p = PACKS.find(x => x.id === selectedId);
+  return p ? p.price : 0;
+}
+
+function render(){
+  packList.innerHTML = "";
+
+  PACKS.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "pack" + (selectedId === p.id ? " selected" : "");
+
+    d.innerHTML = `
+      <div class="pack-img">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="robux-text">${p.robux} ${p.bonus}</div>
+      </div>
+      <h3>${p.name}</h3>
+      <div class="price-under">${fmt(p.price)}</div>
+      <button type="button" class="plus" data-add="${p.id}">+</button>
+    `;
+
+    packList.appendChild(d);
+  });
+
+  selectedList.innerHTML = "";
+
+  if(selectedId){
+    const p = PACKS.find(x => x.id === selectedId);
+    if(p){
+      const d = document.createElement("div");
+      d.innerHTML = `<span>${p.name} | ${fmt(p.price)}</span><button type="button" data-remove="${p.id}">×</button>`;
+      selectedList.appendChild(d);
     }
-    return total;
   }
 
-  function render() {
-    const listEl = document.getElementById("selectedList");
-    let html = "";
-    for (let id in qty) {
-      if (qty[id] > 0 && PACKS[id]) {
-        const p = PACKS[id];
-        const sub = p.price * qty[id];
-        html += '<div class="item"><div class="info"><strong>' + p.name + '</strong><br>' + qty[id] + ' x ' + fmt(p.price) + ' = ' + fmt(sub) + ' VND</div><button type="button" class="remove" data-remove="' + id + '">×</button></div>';
-      }
-    }
-    listEl.innerHTML = html;
+  bottomTotal.textContent = fmt(getTotal());
+  btnContinue.disabled = !selectedId || !username;
+}
 
-    listEl.querySelectorAll("[data-remove]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        qty[this.getAttribute("data-remove")] = 0;
-        render();
-      });
-    });
-
-    const total = getTotal();
-    document.getElementById("bottomTotal").textContent = fmt(total) + " VND";
-    document.getElementById("dispTotal").textContent = fmt(total) + " VND";
-    document.getElementById("btnContinue").disabled = total <= 0;
-
-    document.getElementById("dispUser").innerHTML = "Username: <strong>" + username + "</strong><br>Server: <strong>" + server + "</strong>";
-    let detail = "";
-    for (let id in qty) if (qty[id] > 0) detail += PACKS[id].name + " x" + qty[id] + "<br>";
-    document.getElementById("dispDetail").innerHTML = detail;
-  }
-
-  document.querySelectorAll("[data-add]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const id = this.getAttribute("data-add");
-      if (!PACKS[id]) return;
-      qty[id]++;
-      render();
-    });
-  });
-
-  const userEl = document.getElementById("username");
-  const userStatus = document.getElementById("userStatus");
-
-  userEl.addEventListener("input", function () {
-    username = this.value.trim();
-    userConfirmed = false;
-    userStatus.textContent = "";
-  });
-
-  document.getElementById("btnConfirmUser").addEventListener("click", function () {
-    username = userEl.value.trim();
-    if (!username) return alert("Chưa nhập username!");
-    userConfirmed = true;
-    userStatus.textContent = "Đã xác nhận: " + username;
-  });
-
-  const svVNG = document.getElementById("svVNG");
-  const svGL = document.getElementById("svGL");
-
-  svVNG.addEventListener("click", function () {
-    server = "VNG";
-    svVNG.classList.add("active");
-    svGL.classList.remove("active");
-  });
-
-  svGL.addEventListener("click", function () {
-    server = "Global";
-    svGL.classList.add("active");
-    svVNG.classList.remove("active");
-  });
-
-  const payQR = document.getElementById("payQR");
-  const payCard = document.getElementById("payCard");
-  const cardForm = document.getElementById("cardForm");
-
-  payQR.addEventListener("click", function () {
-    payMethod = "QR";
-    payQR.classList.add("active");
-    payCard.classList.remove("active");
-    cardForm.style.display = "none";
-  });
-
-  payCard.addEventListener("click", function () {
-    payMethod = "CARD";
-    payCard.classList.add("active");
-    payQR.classList.remove("active");
-    cardForm.style.display = "block";
-  });
-
-  const qrModal = document.getElementById("qrModal");
-
-  document.getElementById("btnContinue").addEventListener("click", function () {
-    if (!userConfirmed) return alert("Bấm Xác nhận tài khoản!");
-    if (!username) return alert("Chưa có username!");
-    if (getTotal() <= 0) return alert("Chưa chọn gói!");
-    document.getElementById("result").textContent = "";
-    qrModal.style.display = "flex";
-    render();
-  });
-
-  document.getElementById("btnCloseModal").addEventListener("click", function () {
-    qrModal.style.display = "none";
-  });
-
-  document.getElementById("btnSend").addEventListener("click", async function () {
-    if (sending) return;
-    if (!userConfirmed) return alert("Chưa xác nhận tài khoản!");
-    if (!username) return alert("Chưa có username!");
-    if (getTotal() <= 0) return alert("Chưa chọn gói!");
-
-    let cardData = "";
-    if (payMethod === "CARD") {
-      const telco = document.getElementById("telcoSelect").value;
-      const value = document.getElementById("valueSelect").value;
-      const serial = document.getElementById("serialInput").value.trim();
-      const code = document.getElementById("codeInput").value.trim();
-      if (!telco) return alert("Chọn nhà mạng!");
-      if (!value) return alert("Chọn mệnh giá!");
-      if (!serial) return alert("Nhập số seri!");
-      if (!code) return alert("Nhập mã thẻ!");
-      cardData = "Nhà mạng: " + telco + "\nMệnh giá: " + fmt(value) + " VND\nSeri: " + serial + "\nMã thẻ: " + code;
-    }
-
-    const packText = [];
-    const qtyText = [];
-    for (let id in qty) {
-      if (qty[id] > 0) {
-        packText.push(PACKS[id].name);
-        qtyText.push(qty[id]);
-      }
-    }
-
-    const total = getTotal();
-    const resultEl = document.getElementById("result");
-    const btnSend = document.getElementById("btnSend");
-
-    sending = true;
-    btnSend.disabled = true;
-    btnSend.textContent = "Đang gửi...";
-    resultEl.textContent = "";
-
-    const payload = {
-      access_key: "044ee896-8ab6-46e2-9cb1-ec155deea8f7",
-      subject: "ĐƠN HÀNG MỚI - ROBUX",
-      from_name: "Shop Robux",
-      username: username,
-      server: server,
-      goi: packText.join(", "),
-      so_luong: qtyText.join(", "),
-      tong_tien: total + " VND",
-      phuong_thuc: payMethod,
-      thong_tin_the: cardData,
-      message: "Username: " + username + "\nServer: " + server + "\nGói: " + packText.join(", ") + "\nSố lượng: " + qtyText.join(", ") + "\nTổng tiền: " + total + " VND\nThanh toán: " + payMethod + "\n\n" + cardData
-    };
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      console.log("WEB3FORMS:", data);
-
-      if (data.success) {
-        resultEl.style.color = "green";
-        resultEl.textContent = "Đã gửi thành công!";
-        alert("Đã gửi yêu cầu thành công!");
-
-        qty = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0 };
-        username = "";
-        userConfirmed = false;
-        server = "VNG";
-        payMethod = "QR";
-
-        userEl.value = "";
-        userStatus.textContent = "";
-        document.getElementById("telcoSelect").value = "";
-        document.getElementById("valueSelect").value = "";
-        document.getElementById("serialInput").value = "";
-        document.getElementById("codeInput").value = "";
-        cardForm.style.display = "none";
-
-        svVNG.classList.add("active");
-        svGL.classList.remove("active");
-        payQR.classList.add("active");
-        payCard.classList.remove("active");
-
-        qrModal.style.display = "none";
-        render();
-      } else {
-        resultEl.style.color = "red";
-        resultEl.textContent = "Lỗi: " + (data.message || "Không gửi được");
-        alert("Gửi thất bại!");
-      }
-    } catch (err) {
-      console.error(err);
-      resultEl.style.color = "red";
-      resultEl.textContent = "Lỗi kết nối!";
-      alert("Lỗi gửi!");
-    } finally {
-      sending = false;
-      btnSend.disabled = false;
-      btnSend.textContent = "Gửi yêu cầu";
-    }
-  });
-
+confirmUser.addEventListener("click", function(){
+  username = usernameInput.value.trim();
+  if(!username) return alert("Nhập username!");
+  userOk.textContent = "Đã xác nhận: " + username;
   render();
-  console.log("SHOP OK");
 });
+
+vngBtn.addEventListener("click", function(){
+  region = "VNG";
+  vngBtn.classList.add("active");
+  intBtn.classList.remove("active");
+});
+
+intBtn.addEventListener("click", function(){
+  region = "Quốc tế";
+  intBtn.classList.add("active");
+  vngBtn.classList.remove("active");
+});
+
+packList.addEventListener("click", function(e){
+  const id = e.target.getAttribute("data-add");
+  if(id){
+    selectedId = Number(id);
+    render();
+  }
+});
+
+selectedList.addEventListener("click", function(e){
+  const id = e.target.getAttribute("data-remove");
+  if(id){
+    selectedId = null;
+    render();
+  }
+});
+
+payQR.addEventListener("click", function(){
+  payMethod = "QR";
+  payQR.classList.add("active");
+  payCard.classList.remove("active");
+  cardForm.style.display = "none";
+  qrInline.style.display = "block";
+});
+
+payCard.addEventListener("click", function(){
+  payMethod = "CARD";
+  payCard.classList.add("active");
+  payQR.classList.remove("active");
+  cardForm.style.display = "block";
+  qrInline.style.display = "none";
+});
+
+btnContinue.addEventListener("click", function(){
+  const p = PACKS.find(x => x.id === selectedId);
+  if(!p) return;
+
+  document.getElementById("dispUser").textContent = "Username: " + username + " | " + region;
+  document.getElementById("dispOrder").textContent = p.name + " | " + fmt(p.price) + " | " + payMethod;
+  sendMsg.textContent = "";
+  sendMsg.className = "msg";
+  qrModal.classList.add("open");
+});
+
+closeModal.addEventListener("click", function(){
+  qrModal.classList.remove("open");
+});
+
+sendOrder.addEventListener("click", async function(){
+  if(sending) return;
+
+  const p = PACKS.find(x => x.id === selectedId);
+  if(!p || !username) return;
+
+  if(payMethod === "CARD"){
+    if(!telcoSelect.value || !valueSelect.value || !serialInput.value.trim() || !codeInput.value.trim()){
+      sendMsg.textContent = "Vui lòng điền đủ thông tin thẻ cào!";
+      sendMsg.className = "msg err";
+      return;
+    }
+  }
+
+  sending = true;
+  sendOrder.disabled = true;
+  sendMsg.textContent = "Đang gửi...";
+  sendMsg.className = "msg";
+
+  const formData = new FormData();
+  formData.append("access_key", WEB3FORMS_KEY);
+  formData.append("subject", "Đơn hàng mới - Shop Robux");
+  formData.append("from_name", "Shop Robux");
+  formData.append("Username", username);
+  formData.append("Khu vực", region);
+  formData.append("Gói", p.name);
+  formData.append("Robux chính", p.robux);
+  formData.append("Bonus", p.bonus);
+  formData.append("Tổng tiền", fmt(p.price));
+  formData.append("Thanh toán", payMethod);
+  formData.append("Nhà mạng", telcoSelect.value);
+  formData.append("Mệnh giá", valueSelect.value);
+  formData.append("Seri", serialInput.value);
+  formData.append("Mã thẻ", codeInput.value);
+
+  try{
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    if(data.success){
+      sendMsg.textContent = "Gửi thành công! Đơn đã về mail.";
+      sendMsg.className = "msg ok";
+
+      setTimeout(() => {
+        qrModal.classList.remove("open");
+        selectedId = null;
+        serialInput.value = "";
+        codeInput.value = "";
+        telcoSelect.value = "";
+        valueSelect.value = "";
+        render();
+      }, 1500);
+    }else{
+      sendMsg.textContent = "Lỗi: " + (data.message || "Không gửi được!");
+      sendMsg.className = "msg err";
+    }
+  }catch(err){
+    sendMsg.textContent = "Lỗi kết nối! Kiểm tra mạng.";
+    sendMsg.className = "msg err";
+  }finally{
+    sending = false;
+    sendOrder.disabled = false;
+  }
+});
+
+render();
+console.log("SHOP OK - NEW PACKS");
 </script>
 </body>
 </html>
