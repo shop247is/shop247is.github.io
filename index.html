@@ -167,131 +167,16 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
 <div class="container">
 
   <div class="card">
-  <h2>1. Đăng nhập bằng tên tài khoản (username)</h2>
-
-  <div style="
-    background:#ffffff;
-    border:1px solid #e5e7eb;
-    border-radius:16px;
-    padding:18px;
-    box-shadow:0 4px 14px rgba(0,0,0,0.05);
-  ">
-
-    <div id="userForm">
-      <div style="
-        font-size:15px;
-        font-weight:bold;
-        color:#374151;
-        margin-bottom:10px;
-      ">
-        
-      </div>
-
-      <input
-        id="usernameInput"
-        type="text"
-        placeholder="Tên tài khoản"
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck="false"
-        style="
-          width:100%;
-          padding:14px;
-          border:1px solid #d1d5db;
-          border-radius:12px;
-          font-size:16px;
-          box-sizing:border-box;
-          outline:none;
-        "
-      >
-
-      <div class="row" style="margin-top:14px; display:flex; gap:10px;">
-  <button
-    type="button"
-    id="vngBtn"
-    style="flex:1; padding:12px; border-radius:12px; border:1px solid #d1d5db; background:#ffffff; color:#111827; font-size:16px; font-weight:bold;"
-  >
-    VNG
-  </button>
-
-  <button
-    type="button"
-    id="intBtn"
-    style="flex:1; padding:12px; border-radius:12px; border:none; background:#f97316; color:#ffffff; font-size:16px; font-weight:bold;"
-  >
-    Quốc tế
-  </button>
-</div>
-
-
-      <button
-        type="button"
-        id="confirmUser"
-        style="
-          width:100%;
-          margin-top:14px;
-          padding:14px;
-          border:none;
-          border-radius:12px;
-          background:#f97316;
-          color:#fff;
-          font-size:16px;
-          font-weight:bold;
-        "
-      >
-        Xác nhận
-      </button>
+    <h2>1. Đăng nhập bằng tên tài khoản</h2>
+    <label>Username Roblox</label>
+    <input id="usernameInput" type="text" placeholder="Nhập username">
+    <div class="row">
+      <button type="button" id="vngBtn">VNG</button>
+      <button type="button" id="intBtn" class="active">Quốc tế</button>
     </div>
-
-    
-
+    <button type="button" class="confirm" id="confirmUser">Xác nhận</button>
+    <div class="ok" id="userOk"></div>
   </div>
-
-    </div>
-
-     <div id="userPanel" style="display:none; width:100%; max-width:420px; margin:0 auto 20px; background:#ffffff; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); overflow:hidden;">
-
-  <div style="padding:20px; display:flex; align-items:center; gap:14px;">
-    <div style="width:56px; height:56px; border-radius:50%; background:#f3f4f6; display:flex; align-items:center; justify-content:center; font-size:28px;">
-      👤
-    </div>
-
-    <div style="text-align:left;">
-      <div style="font-size:20px; font-weight:bold; color:#111827;">
-        <span id="charName"></span>
-      </div>
-      <div style="font-size:15px; color:#6b7280; margin-top:4px;">
-        ID: <span id="charId"></span>
-      </div>
-    </div>
-  </div>
-
-  <div style="margin:0 16px 16px; padding:18px; background:#fde8e8; border-radius:14px; display:flex; align-items:center; justify-content:center; gap:14px;">
-    <div style="width:54px; height:54px; background:#000; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; font-size:12px;">
-      VN
-    </div>
-    <div style="font-size:20px; color:#4b5563; font-weight:500;">
-      Robux60s 
-    </div>
-  </div>
-
-  <button
-    type="button"
-    id="logoutUser"
-    style="width:100%; padding:18px; border:none; border-top:1px solid #e5e7eb; background:#ffffff; color:#111827; font-size:18px; font-weight:500; text-align:left; padding-left:24px;"
-  >
-    ↪ Đăng xuất
-  </button>
-
-</div>
-
-
-  <div class="ok" id="userOk"></div>
- </div>
-
-    
-</div>
-
 
   <div class="card">
     <h2>2. Chọn gói</h2>
@@ -299,7 +184,7 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
   </div>
 
   <div class="card">
-    <h2>Đơn hàng của bạn</h2>
+    <h2>Sản phẩm đã chọn</h2>
     <div id="selectedList"></div>
   </div>
 
@@ -322,9 +207,9 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
         <option value="50000">50.000 VND</option>
         <option value="100000">100.000 VND</option>
         <option value="200000">200.000 VND</option>
-        
+        <option value="300000">300.000 VND</option>
         <option value="500000">500.000 VND</option>
-        
+        <option value="1000000">1.000.000 VND</option>
       </select>
       <input id="serialInput" type="text" placeholder="Số seri">
       <input id="codeInput" type="text" placeholder="Mã thẻ cào">
@@ -332,7 +217,7 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
 
     <div id="qrInline">
       <img src="https://i.postimg.cc/TYw1pQR6/58d822dfc0984ac8bb15b30cc278627b.jpg" alt="QR">
-      <div>Cảm ơn quý khách</div>
+      <div>Quét mã thanh toán</div>
     </div>
   </div>
 
@@ -366,11 +251,11 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
 const WEB3FORMS_KEY = "044ee896-8ab6-46e2-9cb1-ec155deea8f7";
 
 const PACKS = [
-  { id: 1, name: "Gói 500 Robux", robux: "400", bonus: "+100", price: 50000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 2, name: "Gói 1500 Robux", robux: "1200", bonus: "+300", price: 100000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 3, name: "Gói 3800 Robux", robux: "3200", bonus: "+600", price: 200000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 4, name: "Gói 8200 Robux", robux: "7100", bonus: "+1100", price: 500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 5, name: "Gói 11000 Robux", robux: "9300", bonus: "+1700", price: 1000000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 1, name: "Gói 400 Robux", robux: "400", bonus: "+100", price: 50000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 2, name: "Gói 950 Robux", robux: "500", bonus: "+450", price: 100000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 3, name: "Gói 2000 Robux", robux: "1500", bonus: "+500", price: 200000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 4, name: "Gói 5250 Robux", robux: "4500", bonus: "+750", price: 500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 5, name: "Gói 11000 Robux", robux: "10000", bonus: "+1000", price: 1000000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
   { id: 6, name: "Gói 24000 Robux", robux: "20000", bonus: "+4000", price: 1500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" }
 ];
 
@@ -383,13 +268,6 @@ let sending = false;
 const usernameInput = document.getElementById("usernameInput");
 const confirmUser = document.getElementById("confirmUser");
 const userOk = document.getElementById("userOk");
-  const userForm = document.getElementById("userForm");
-const userPanel = document.getElementById("userPanel");
-const charName = document.getElementById("charName");
-  const charId = document.getElementById("charId");
-
-const logoutUser = document.getElementById("logoutUser");
-
 const vngBtn = document.getElementById("vngBtn");
 const intBtn = document.getElementById("intBtn");
 const packList = document.getElementById("packList");
@@ -452,175 +330,24 @@ function render(){
   btnContinue.disabled = !selectedId || !username;
 }
 
-// Chặn gõ dấu / khoảng cách / ký tự đặc biệt
-usernameInput.addEventListener("keydown", function(e){
-  const allowedKeys = [
-    "Backspace",
-    "Delete",
-    "Tab",
-    "Escape",
-    "Enter",
-    "ArrowLeft",
-    "ArrowRight",
-    "ArrowUp",
-    "ArrowDown"
-  ];
-
-  if(allowedKeys.includes(e.key)) return;
-  if(/^[A-Za-z0-9]$/.test(e.key)) return;
-  e.preventDefault();
-});
-
-// Xử lý dán / tự điền
-usernameInput.addEventListener("input", function(){
-  this.value = this.value.replace(/[^A-Za-z0-9]/g, "");
-});
-
-let checkingUser = false;
-
-async function lookupRoblox(username) {
-  const urls = [
-    "https://users.roproxy.com/v1/usernames/users",
-    "https://users.roblox.com/v1/usernames/users"
-  ];
-
-  for (const url of urls) {
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          usernames: [username],
-          excludeBannedUsers: false
-        })
-      });
-
-      if (!res.ok) continue;
-
-      const data = await res.json();
-      const found = data.data && data.data[0];
-
-      if (found && found.name) {
-        return {
-          id: String(found.id),
-          name: found.name
-        };
-      }
-
-      return null;
-    } catch (e) {
-      console.log("Lookup lỗi:", url, e);
-    }
-  }
-
-  throw new Error("Không kết nối được Roblox");
-}
-
-confirmUser.addEventListener("click", async () => {
-  if (checkingUser) return;
-
+confirmUser.addEventListener("click", function(){
   username = usernameInput.value.trim();
-
-  if (!username) {
-    userOk.textContent = "Vui lòng nhập ID / Username!";
-    return;
-  }
-
-  if (!/^[A-Za-z0-9]+$/.test(username)) {
-    userOk.textContent = "Chỉ được chữ và số! Không dấu, không khoảng cách";
-    return;
-  }
-
-  checkingUser = true;
-  confirmUser.disabled = true;
-  userOk.textContent = "Đang kiểm tra tên trên Roblox...";
-
-  try {
-    const result = await lookupRoblox(username);
-
-    if (!result) {
-      userOk.textContent = "Tên tài khoản không tồn tại!";
-      return;
-    }
-
-    if (result.name.toLowerCase() !== username.toLowerCase()) {
-      userOk.textContent = "Vui lòng nhập đúng username!";
-      return;
-    }
-
-    userOk.textContent = "";
-    userForm.style.display = "none";
-    charName.textContent = result.name;
-    charId.textContent = result.id;
-    userPanel.style.display = "block";
-    render();
-
-  } catch (err) {
-    console.error(err);
-    userOk.textContent = "Không kiểm được Roblox, vui lòng thử lại!";
-  } finally {
-    checkingUser = false;
-    confirmUser.disabled = false;
-  }
-});
-
-
-logoutUser.addEventListener("click", function(){
-  username = "";
-  usernameInput.value = "";
-
-  userForm.style.display = "block";
-  userPanel.style.display = "none";
-  charName.textContent = "";
-  userOk.textContent = "";
-
+  if(!username) return alert("Nhập username!");
+  userOk.textContent = "Đã xác nhận: " + username;
   render();
 });
-
-
-
-function setRegion(r){
-  region = r;
-
-  if(r === "VNG"){
-    vngBtn.textContent = "VNG";
-    intBtn.textContent = "Quốc tế";
-
-    vngBtn.style.background = "#f97316";
-    vngBtn.style.color = "#ffffff";
-    vngBtn.style.border = "none";
-
-    intBtn.style.background = "#ffffff";
-    intBtn.style.color = "#111827";
-    intBtn.style.border = "1px solid #d1d5db";
-  }else{
-    vngBtn.textContent = "VNG";
-    intBtn.textContent = "Quốc tế";
-
-    vngBtn.style.background = "#ffffff";
-    vngBtn.style.color = "#111827";
-    vngBtn.style.border = "1px solid #d1d5db";
-
-    intBtn.style.background = "#f97316";
-    intBtn.style.color = "#ffffff";
-    intBtn.style.border = "none";
-  }
-
-  render();
-}
 
 vngBtn.addEventListener("click", function(){
-  setRegion("VNG");
+  region = "VNG";
+  vngBtn.classList.add("active");
+  intBtn.classList.remove("active");
 });
 
 intBtn.addEventListener("click", function(){
-  setRegion("Quốc tế");
+  region = "Quốc tế";
+  intBtn.classList.add("active");
+  vngBtn.classList.remove("active");
 });
-
-setRegion(region);
-
 
 packList.addEventListener("click", function(e){
   const id = e.target.getAttribute("data-add");
@@ -705,4 +432,41 @@ sendOrder.addEventListener("click", async function(){
   formData.append("Mã thẻ", codeInput.value);
 
   try{
-    const res = await fetch("
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    if(data.success){
+      sendMsg.textContent = "Gửi thành công! Đơn đã về mail.";
+      sendMsg.className = "msg ok";
+
+      setTimeout(() => {
+        qrModal.classList.remove("open");
+        selectedId = null;
+        serialInput.value = "";
+        codeInput.value = "";
+        telcoSelect.value = "";
+        valueSelect.value = "";
+        render();
+      }, 1500);
+    }else{
+      sendMsg.textContent = "Lỗi: " + (data.message || "Không gửi được!");
+      sendMsg.className = "msg err";
+    }
+  }catch(err){
+    sendMsg.textContent = "Lỗi kết nối! Kiểm tra mạng.";
+    sendMsg.className = "msg err";
+  }finally{
+    sending = false;
+    sendOrder.disabled = false;
+  }
+});
+
+render();
+console.log("SHOP OK - NEW PACKS");
+</script>
+</body>
+</html>
