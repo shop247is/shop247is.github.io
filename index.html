@@ -545,13 +545,8 @@ confirmUser.addEventListener("click", async () => {
       return;
     }
 
-    
-      if (result.name.toLowerCase() !== username.toLowerCase()) {
-  userOk.textContent = "Vui lòng nhập đúng username!";
-  return;
-}
-
-
+    if (result.name.toLowerCase() !== username.toLowerCase()) {
+      userOk.textContent = "Vui lòng nhập đúng username!";
       return;
     }
 
@@ -564,7 +559,7 @@ confirmUser.addEventListener("click", async () => {
 
   } catch (err) {
     console.error(err);
-    userOk.textContent = "Đã nhận! vui lòng gửi username cho shop chờ duyệt!";
+    userOk.textContent = "Không kiểm được Roblox, vui lòng thử lại!";
   } finally {
     checkingUser = false;
     confirmUser.disabled = false;
@@ -710,41 +705,4 @@ sendOrder.addEventListener("click", async function(){
   formData.append("Mã thẻ", codeInput.value);
 
   try{
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData
-    });
-
-    const data = await res.json();
-
-    if(data.success){
-      sendMsg.textContent = "Gửi thành công! Đang chờ xử lí.";
-      sendMsg.className = "msg ok";
-
-      setTimeout(() => {
-        qrModal.classList.remove("open");
-        selectedId = null;
-        serialInput.value = "";
-        codeInput.value = "";
-        telcoSelect.value = "";
-        valueSelect.value = "";
-        render();
-      }, 1500);
-    }else{
-      sendMsg.textContent = "Lỗi: " + (data.message || "Không gửi được!");
-      sendMsg.className = "msg err";
-    }
-  }catch(err){
-    sendMsg.textContent = "Lỗi kết nối! Kiểm tra mạng.";
-    sendMsg.className = "msg err";
-  }finally{
-    sending = false;
-    sendOrder.disabled = false;
-  }
-});
-
-render();
-console.log("SHOP OK - NEW PACKS");
-</script>
-</body>
-</html>
+    const res = await fetch("
