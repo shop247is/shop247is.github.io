@@ -227,86 +227,114 @@
     </div>
 </div>
     <script>
-document.addEventListener("click", function(e){
-  const btn = e.target.closest("button");
-  if(!btn) return;
+(function () {
+  "use strict";
 
-  if(btn.textContent.trim() !== "+") return;
+  console.log("CLEAN SHOP START");
 
-  let price = 0;
-  let el = btn;
+  const PACKS = {
+    "1": 50000,
+    "2": 100000,
+    "3": 200000,
+    "4": 500000,
+    "5": 1000000,
+    "6": 1500000
+  };
 
-  for(let i = 0; i < 6; i++){
-    el = el.parentElement;
-    if(!el) break;
+  let username = "";
+  let qty = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0 };
 
-    const match = el.innerText.match(/([\d.]+)\s*VND/);
-    if(match){
-      price = Number(match[1].replace(/\./g, "")) || 0;
-      break;
+  function fmt(n) {
+    return Number(n).toLocaleString("vi-VN") + " VND";
+  }
+
+  function getTotal() {
+    let t = 0;
+    for (let id in qty) t += PACKS[id] * qty[id];
+    return t;
+  }
+
+  function render() {
+    const t = getTotal();
+    console.log("TOTAL =", t);
+
+    const bt = document.getElementById("bottomTotal");
+    const dt = document.getElementById("dispTotal");
+    const dd = document.getElementById("dispDetail");
+    const ma = document.getElementById("modalAmt");
+
+    if (bt) bt.textContent = fmt(t);
+    if (dt) dt.textContent = fmt(t);
+    if (dd) dd.textContent = fmt(t);
+    if (ma) ma.textContent = fmt(t);
+
+    const bc = document.getElementById("btnContinue");
+    if (bc) {
+      bc.disabled = t <= 0;
+      bc.classList.toggle("active", t > 0);
     }
+
+    const bs = document.getElementById("btnSend");
+    if (bs) bs.classList.toggle("active", t > 0);
   }
 
-  let total = Number(localStorage.getItem("total")) || 0;
-  total += price;
-  localStorage.setItem("total", total);
+  const btnCheck = document.getElementById("btnCheck");
+  if (btnCheck) {
+    btnCheck.addEventListener("click", function (e) {
+      e.preventDefault();
+      const u = document.getElementById("username").value.trim();
 
-  const totalEl = document.getElementById("totalPrice");
-  if(totalEl){
-    totalEl.textContent = total.toLocaleString("vi-VN") + " VND";
+      if (u.length < 3) {
+        alert("Nhập tên hợp lệ!");
+        return;
+      }
+
+      username = u;
+      document.getElementById("dispUser").textContent = u;
+      document.getElementById("noteName").textContent = u;
+      console.log("USER =", username);
+    });
   }
 
-  const continueBtn = document.querySelector(".continue-btn");
-  if(continueBtn){
-    continueBtn.disabled = total <= 0;
-    continueBtn.style.opacity = total <= 0 ? "0.5" : "1";
-    continueBtn.style.pointerEvents = total <= 0 ? "none" : "auto";
+  document.querySelectorAll(".add-btn").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (!username) {
+        alert("Bấm Xác nhận tài khoản trước!");
+        return;
+      }
+
+      const id = this.getAttribute("data-id");
+      if (!PACKS[id]) return;
+
+      qty[id]++;
+      render();
+      console.log("ADD", id, qty[id], getTotal());
+    });
+  });
+
+  const bc = document.getElementById("btnContinue");
+  if (bc) {
+    bc.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (!username) return alert("Chưa xác nhận!");
+      if (getTotal() <= 0) return alert("Chưa chọn gói!");
+      document.getElementById("qrModal").classList.add("show");
+    });
   }
 
-  console.log("ADD OK price:", price, "total:", total);
-});
-<script>
-document.addEventListener("click", function(e){
-  const btn = e.target.closest("button");
-  if(!btn) return;
-  if(btn.textContent.trim() !== "+") return;
-
-  let price = 0;
-  let el = btn;
-
-  for(let i = 0; i < 8; i++){
-    el = el.parentElement;
-    if(!el) break;
-
-    const match = el.innerText.match(/([\d.]+)\s*VND/);
-    if(match){
-      price = Number(match[1].replace(/\./g, "")) || 0;
-      break;
-    }
+  const cm = document.getElementById("btnCloseModal");
+  if (cm) {
+    cm.addEventListener("click", function () {
+      document.getElementById("qrModal").classList.remove("show");
+    });
   }
 
-  let total = Number(localStorage.getItem("total")) || 0;
-  total += price;
-  localStorage.setItem("total", total);
-
-  const totalEl = document.getElementById("bottomTotal");
-  if(totalEl){
-    totalEl.textContent = total.toLocaleString("vi-VN") + " VND";
-  }
-
-  const continueBtn = document.getElementById("btnContinue");
-  if(continueBtn){
-    continueBtn.disabled = total <= 0;
-    continueBtn.style.opacity = total <= 0 ? "0.5" : "1";
-    continueBtn.style.pointerEvents = total <= 0 ? "none" : "auto";
-  }
-
-  console.log("ADD OK:", price, total);
-});
+  render();
+  console.log("CLEAN SHOP OK");
+})();
 </script>
-
-    </body>
+</body>
 </html>
-
-
- 
