@@ -386,6 +386,8 @@ const userOk = document.getElementById("userOk");
   const userForm = document.getElementById("userForm");
 const userPanel = document.getElementById("userPanel");
 const charName = document.getElementById("charName");
+  const charId = document.getElementById("charId");
+
 const logoutUser = document.getElementById("logoutUser");
 
 const vngBtn = document.getElementById("vngBtn");
@@ -491,6 +493,8 @@ confirmUser.addEventListener("click", function(){
 
   userForm.style.display = "none";
   charName.textContent = username;
+  charId.textContent = "10471532475";
+
   userPanel.style.display = "block";
   userOk.textContent = "";
 
