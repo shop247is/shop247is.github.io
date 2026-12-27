@@ -465,6 +465,34 @@ sendOrder.addEventListener("click", async function(){
   }
 });
 
+// ===== CHỈ CHẶN DẤU + KHOẢNG CÁCH =====
+const userInput = document.getElementById("usernameInput");
+
+if(userInput){
+
+  userInput.addEventListener("keydown", function(e){
+    if(e.key === " " || e.code === "Space"){
+      e.preventDefault();
+    }
+  });
+
+  userInput.addEventListener("input", function(){
+    let v = this.value;
+    v = v.replace(/\s/g, "");
+    v = v.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    this.value = v;
+  });
+
+  const btnConfirm = document.getElementById("confirmUser");
+  if(btnConfirm){
+    btnConfirm.addEventListener("click", function(){
+      let v = userInput.value;
+      v = v.replace(/\s/g, "");
+      v = v.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      userInput.value = v;
+    });
+  }
+}
 render();
 console.log("SHOP OK - NEW PACKS");
 </script>
