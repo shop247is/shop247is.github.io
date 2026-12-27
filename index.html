@@ -315,22 +315,126 @@
     });
   });
 
-  const bc = document.getElementById("btnContinue");
-  if (bc) {
-    bc.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (!username) return alert("Chưa xác nhận!");
-      if (getTotal() <= 0) return alert("Chưa chọn gói!");
-      document.getElementById("qrModal").classList.add("show");
-    });
-  }
+  // SERVER
+const btnVNG = document.getElementById("btnVNG");
+const btnGlobal = document.getElementById("btnGlobal");
+let server = "VNG";
 
-  const cm = document.getElementById("btnCloseModal");
-  if (cm) {
-    cm.addEventListener("click", function () {
-      document.getElementById("qrModal").classList.remove("show");
-    });
-  }
+if (btnVNG) {
+  btnVNG.addEventListener("click", function(e){
+    e.preventDefault();
+    server = "VNG";
+    btnVNG.classList.add("active");
+    if (btnGlobal) btnGlobal.classList.remove("active");
+  });
+}
+
+if (btnGlobal) {
+  btnGlobal.addEventListener("click", function(e){
+    e.preventDefault();
+    server = "GLOBAL";
+    btnGlobal.classList.add("active");
+    if (btnVNG) btnVNG.classList.remove("active");
+  });
+}
+
+// THANH TOÁN
+const payQR = document.getElementById("payQR");
+const payCard = document.getElementById("payCard");
+const cardForm = document.getElementById("cardForm");
+let payMethod = "QR";
+
+if (payQR) {
+  payQR.addEventListener("click", function(e){
+    e.preventDefault();
+    payMethod = "QR";
+    payQR.classList.add("selected");
+    if (payCard) payCard.classList.remove("selected");
+    if (cardForm) cardForm.style.display = "none";
+  });
+}
+
+if (payCard) {
+  payCard.addEventListener("click", function(e){
+    e.preventDefault();
+    payMethod = "CARD";
+    payCard.classList.add("selected");
+    if (payQR) payQR.classList.remove("selected");
+    if (cardForm) cardForm.style.display = "block";
+  });
+}
+
+// TIẾP TỤC
+const bc = document.getElementById("btnContinue");
+if (bc) {
+  bc.addEventListener("click", function(e){
+    e.preventDefault();
+    if (!username) return alert("Chưa xác nhận tài khoản!");
+    if (getTotal() <= 0) return alert("Chưa chọn gói!");
+
+    let packText = [];
+    let qtyText = [];
+
+    for (let id in qty) {
+      if (qty[id] > 0) {
+        packText.push(PACKS[id].name);
+        qtyText.push(qty[id]);
+      }
+    }
+
+    const dp = document.getElementById("dispPack");
+    const dq = document.getElementById("dispQty");
+    const dd = document.getElementById("dispDetail");
+    const dt = document.getElementById("dispTotal");
+
+    if (dp) dp.textContent = packText.join(", ");
+    if (dq) dq.textContent = qtyText.join(", ");
+    if (dd) dd.textContent = fmt(getTotal());
+    if (dt) dt.textContent = fmt(getTotal());
+
+    const modal = document.getElementById("qrModal");
+    if (modal) modal.style.display = "flex";
+  });
+}
+
+const cm = document.getElementById("btnCloseModal");
+if (cm) {
+  cm.addEventListener("click", function(e){
+    e.preventDefault();
+    const modal = document.getElementById("qrModal");
+    if (modal) modal.style.display = "none";
+  });
+}
+
+// GỬI YÊU CẦU
+const btnSend = document.getElementById("btnSend");
+if (btnSend) {
+  btnSend.addEventListener("click", async function(e){
+    e.preventDefault();
+
+    if (!username) return alert("Chưa có tên tài khoản!");
+    if (getTotal() <= 0) return alert("Chưa có đơn hàng!");
+
+    if (payMethod === "CARD") {
+      const serial = document.getElementById("serialInput");
+      if (!serial || !serial.value.trim()) {
+        return alert("Nhập số seri thẻ cào!");
+      }
+    }
+
+    btnSend.disabled = true;
+    btnSend.textContent = "Đang gửi...";
+
+    alert("Đã gửi yêu cầu! Vui lòng chờ duyệt.");
+
+    btnSend.disabled = false;
+    btnSend.textContent = "Gửi yêu cầu";
+
+    const modal = document.getElementById("qrModal");
+    if (modal) modal.style.display = "none";
+  });
+}
+
 
   render();
   console.log("CLEAN SHOP OK");
