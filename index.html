@@ -408,37 +408,123 @@ if (cm) {
 
 // GỬI YÊU CẦU
 const btnSend = document.getElementById("btnSend");
+
 if (btnSend) {
-  btnSend.addEventListener("click", async function(e){
+  btnSend.addEventListener("click", async function (e) {
     e.preventDefault();
 
-    if (!username) return alert("Chưa có tên tài khoản!");
-    if (getTotal() <= 0) return alert("Chưa có đơn hàng!");
+    if (!username) return alert("Chưa có username!");
+    if (getTotal() <= 0) return alert("Chưa chọn gói!");
+
+    let cardData = "";
 
     if (payMethod === "CARD") {
-      const serial = document.getElementById("serialInput");
-      if (!serial || !serial.value.trim()) {
-        return alert("Nhập số seri thẻ cào!");
+      const serialEl = document.getElementById("serialInput");
+      const codeEl = document.getElementById("codeInput");
+      const telcoEl = document.getElementById("telcoSelect");
+      const valueEl = document.getElementById("valueSelect");
+
+      const serial = serialEl ? serialEl.value.trim() : "";
+      const code = codeEl ? codeEl.value.trim() : "";
+      const telco = telcoEl ? telcoEl.value : "";
+      const value = valueEl ? valueEl.value : "";
+
+      if (!serial) return alert("Nhập số seri thẻ cào!");
+      if (!code) return alert("Nhập mã thẻ cào!");
+
+      cardData =
+        "Nhà mạng: " + telco + "\n" +
+        "Mệnh giá: " + value + "\n" +
+        "Seri: " + serial + "\n" +
+        "Mã thẻ: " + code;
+    }
+
+    let packText = [];
+    let qtyText = [];
+
+    for (let id in qty) {
+      if (qty[id] > 0) {
+        packText.push(PACKS[id].name);
+        qtyText.push(qty[id]);
       }
     }
+
+    const total = getTotal();
+
+    const payload = {
+      access_key: "044ee896-8ab6-46e2-9cb1-ec155deea8f7",
+      subject: "ĐƠN HÀNG MỚI - ROBUX",
+      from_name: "Shop Robux",
+      username: username,
+      server: server,
+      goi: packText.join(", "),
+      so_luong: qtyText.join(", "),
+      tong_tien: total + " VND",
+      phuong_thuc: payMethod,
+      thong_tin_the: cardData,
+      message:
+        "Username: " + username + "\n" +
+        "Server: " + server + "\n" +
+        "Gói: " + packText.join(", ") + "\n" +
+        "Số lượng: " + qtyText.join(", ") + "\n" +
+        "Tổng tiền: " + total + " VND\n" +
+        "Thanh toán: " + payMethod + "\n\n" +
+        cardData
+    };
 
     btnSend.disabled = true;
     btnSend.textContent = "Đang gửi...";
 
-    alert("Đã gửi yêu cầu! Vui lòng chờ duyệt.");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
 
-    btnSend.disabled = false;
-    btnSend.textContent = "Gửi yêu cầu";
+      const data = await res.json();
+      console.log("WEB3FORMS:", data);
 
-    const modal = document.getElementById("qrModal");
-    if (modal) modal.style.display = "none";
+      if (data.success) {
+        alert("Đã gửi yêu cầu thành công! Vui lòng chờ duyệt.");
+
+        const modal = document.getElementById("qrModal");
+        if (modal) modal.style.display = "none";
+
+        qty = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0 };
+        username = "";
+
+        const uEl = document.getElementById("username");
+        if (uEl) uEl.value = "";
+
+        if (cardForm) cardForm.reset();
+
+        render();
+      } else {
+        alert("Gửi thất bại: " + (data.message || "Lỗi không xác định"));
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Lỗi kết nối! Thử lại.");
+    } finally {
+      btnSend.disabled = false;
+      btnSend.textContent = "Gửi yêu cầu";
+    }
   });
 }
 
 
-  render();
-  console.log("CLEAN SHOP OK");
+render();
+console.log("CLEAN SHOP OK");
 })();
 </script>
 </body>
 </html>
+
+
+
+  
+
