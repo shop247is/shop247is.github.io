@@ -167,17 +167,106 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
 <div class="container">
 
   <div class="card">
-    <h2>1. Đăng nhập bằng tên tài khoản</h2>
-    <label>Username Roblox</label>
-    <input id="usernameInput" type="text" placeholder="Nhập username" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <h2>1. Thông tin nhân vật</h2>
 
-    <div class="row">
-      <button type="button" id="vngBtn">VNG</button>
-      <button type="button" id="intBtn" class="active">Quốc tế</button>
+  <div style="
+    background:#ffffff;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:18px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.05);
+  ">
+
+    <div id="userForm">
+      <div style="
+        font-size:15px;
+        font-weight:bold;
+        color:#374151;
+        margin-bottom:10px;
+      ">
+        ID / Username Roblox
+      </div>
+
+      <input
+        id="usernameInput"
+        type="text"
+        placeholder="Nhập ID / Username"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        style="
+          width:100%;
+          padding:14px;
+          border:1px solid #d1d5db;
+          border-radius:12px;
+          font-size:16px;
+          box-sizing:border-box;
+          outline:none;
+        "
+      >
+
+      <div class="row" style="margin-top:14px; display:flex; gap:10px;">
+        <button type="button" id="vngBtn" style="flex:1; padding:12px; border-radius:12px; border:1px solid #d1d5db; background:#fff; font-weight:bold;">
+          VNG
+        </button>
+        <button type="button" id="intBtn" class="active" style="flex:1; padding:12px; border-radius:12px; border:none; background:#f97316; color:#fff; font-weight:bold;">
+          Quốc tế
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="confirmUser"
+        style="
+          width:100%;
+          margin-top:14px;
+          padding:14px;
+          border:none;
+          border-radius:12px;
+          background:#f97316;
+          color:#fff;
+          font-size:16px;
+          font-weight:bold;
+        "
+      >
+        Xác nhận
+      </button>
     </div>
-    <button type="button" class="confirm" id="confirmUser">Xác nhận</button>
-    <div class="ok" id="userOk"></div>
+
+    <div id="userPanel" style="display:none;">
+      <div style="
+        font-size:18px;
+        font-weight:bold;
+        color:#111827;
+        margin-bottom:16px;
+      ">
+        ID nhân vật:
+        <span id="charName"></span>
+      </div>
+
+      <button
+        type="button"
+        id="logoutUser"
+        style="
+          width:100%;
+          padding:14px;
+          border:1px solid #d1d5db;
+          border-radius:12px;
+          background:#ffffff;
+          color:#111827;
+          font-size:16px;
+          font-weight:bold;
+        "
+      >
+        Đăng xuất
+      </button>
+    </div>
+
   </div>
+
+  <div class="ok" id="userOk"></div>
+</div>
+
 
   <div class="card">
     <h2>2. Chọn gói</h2>
@@ -269,6 +358,11 @@ let sending = false;
 const usernameInput = document.getElementById("usernameInput");
 const confirmUser = document.getElementById("confirmUser");
 const userOk = document.getElementById("userOk");
+  const userForm = document.getElementById("userForm");
+const userPanel = document.getElementById("userPanel");
+const charName = document.getElementById("charName");
+const logoutUser = document.getElementById("logoutUser");
+
 const vngBtn = document.getElementById("vngBtn");
 const intBtn = document.getElementById("intBtn");
 const packList = document.getElementById("packList");
@@ -359,22 +453,37 @@ confirmUser.addEventListener("click", function(){
   username = usernameInput.value.trim();
 
   if(!username){
-    alert("Vui lòng nhập username!");
+    alert("Vui lòng nhập ID / Username!");
     return;
   }
 
   if(!/^[A-Za-z0-9]+$/.test(username)){
-    alert("Username chỉ được chữ và số! Không dấu, không khoảng cách, không ký tự đặc biệt.");
+    alert("Chỉ được chữ và số! Không dấu, không khoảng cách, không ký tự đặc biệt.");
     username = "";
     usernameInput.value = "";
-    userOk.textContent = "";
-    render();
     return;
   }
 
-  userOk.textContent = "Đã xác nhận: " + username;
+  userForm.style.display = "none";
+  charName.textContent = username;
+  userPanel.style.display = "block";
+  userOk.textContent = "";
+
   render();
 });
+
+logoutUser.addEventListener("click", function(){
+  username = "";
+  usernameInput.value = "";
+
+  userForm.style.display = "block";
+  userPanel.style.display = "none";
+  charName.textContent = "";
+  userOk.textContent = "";
+
+  render();
+});
+
 
 
 vngBtn.addEventListener("click", function(){
