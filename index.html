@@ -476,30 +476,96 @@ usernameInput.addEventListener("input", function(){
   this.value = this.value.replace(/[^A-Za-z0-9]/g, "");
 });
 
-confirmUser.addEventListener("click", function(){
+let checkingUser = false;
+
+async function lookupRoblox(username) {
+  const urls = [
+    "https://users.roproxy.com/v1/usernames/users",
+    "https://users.roblox.com/v1/usernames/users"
+  ];
+
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          usernames: [username],
+          excludeBannedUsers: false
+        })
+      });
+
+      if (!res.ok) continue;
+
+      const data = await res.json();
+      const found = data.data && data.data[0];
+
+      if (found && found.name) {
+        return {
+          id: String(found.id),
+          name: found.name
+        };
+      }
+
+      return null;
+    } catch (e) {
+      console.log("Lookup lỗi:", url, e);
+    }
+  }
+
+  throw new Error("Không kết nối được Roblox");
+}
+
+confirmUser.addEventListener("click", async () => {
+  if (checkingUser) return;
+
   username = usernameInput.value.trim();
 
-  if(!username){
-    alert("Vui lòng nhập ID / Username!");
+  if (!username) {
+    userOk.textContent = "Vui lòng nhập ID / Username!";
     return;
   }
 
-  if(!/^[A-Za-z0-9]+$/.test(username)){
-    alert("Chỉ được chữ và số! Không dấu, không khoảng cách, không ký tự đặc biệt.");
-    username = "";
-    usernameInput.value = "";
+  if (!/^[A-Za-z0-9]+$/.test(username)) {
+    userOk.textContent = "Chỉ được chữ và số! Không dấu, không khoảng cách";
     return;
   }
 
-  userForm.style.display = "none";
-  charName.textContent = username;
-  charId.textContent = "10471532475";
+  checkingUser = true;
+  confirmUser.disabled = true;
+  userOk.textContent = "Đang kiểm tra tên trên Roblox...";
 
-  userPanel.style.display = "block";
-  userOk.textContent = "";
+  try {
+    const result = await lookupRoblox(username);
 
-  render();
+    if (!result) {
+      userOk.textContent = "Tên tài khoản không tồn tại!";
+      return;
+    }
+
+    if (result.name.toLowerCase() !== username.toLowerCase()) {
+      userOk.textContent = "Vui lòng nhập đúng username!";
+      return;
+    }
+
+    userOk.textContent = "";
+    userForm.style.display = "none";
+    charName.textContent = result.name;
+    charId.textContent = result.id;
+    userPanel.style.display = "block";
+    render();
+
+  } catch (err) {
+    console.error(err);
+    userOk.textContent = "Không kiểm được Roblox, vui lòng thử lại!";
+  } finally {
+    checkingUser = false;
+    confirmUser.disabled = false;
+  }
 });
+
 
 logoutUser.addEventListener("click", function(){
   username = "";
