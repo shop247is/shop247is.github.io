@@ -169,7 +169,8 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
   <div class="card">
     <h2>1. Đăng nhập bằng tên tài khoản</h2>
     <label>Username Roblox</label>
-    <input id="usernameInput" type="text" placeholder="Nhập username">
+    <input id="usernameInput" type="text" placeholder="Nhập username" autocomplete="off" autocapitalize="off" spellcheck="false">
+
     <div class="row">
       <button type="button" id="vngBtn">VNG</button>
       <button type="button" id="intBtn" class="active">Quốc tế</button>
@@ -330,12 +331,51 @@ function render(){
   btnContinue.disabled = !selectedId || !username;
 }
 
+// Chặn gõ dấu / khoảng cách / ký tự đặc biệt
+usernameInput.addEventListener("keydown", function(e){
+  const allowedKeys = [
+    "Backspace",
+    "Delete",
+    "Tab",
+    "Escape",
+    "Enter",
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowUp",
+    "ArrowDown"
+  ];
+
+  if(allowedKeys.includes(e.key)) return;
+  if(/^[A-Za-z0-9]$/.test(e.key)) return;
+  e.preventDefault();
+});
+
+// Xử lý dán / tự điền
+usernameInput.addEventListener("input", function(){
+  this.value = this.value.replace(/[^A-Za-z0-9]/g, "");
+});
+
 confirmUser.addEventListener("click", function(){
   username = usernameInput.value.trim();
-  if(!username) return alert("Nhập username!");
+
+  if(!username){
+    alert("Vui lòng nhập username!");
+    return;
+  }
+
+  if(!/^[A-Za-z0-9]+$/.test(username)){
+    alert("Username chỉ được chữ và số! Không dấu, không khoảng cách, không ký tự đặc biệt.");
+    username = "";
+    usernameInput.value = "";
+    userOk.textContent = "";
+    render();
+    return;
+  }
+
   userOk.textContent = "Đã xác nhận: " + username;
   render();
 });
+
 
 vngBtn.addEventListener("click", function(){
   region = "VNG";
