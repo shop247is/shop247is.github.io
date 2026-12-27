@@ -184,7 +184,7 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
   </div>
 
   <div class="card">
-    <h2>Sản phẩm đã chọn</h2>
+    <h2>Đơn hàng của bạn</h2>
     <div id="selectedList"></div>
   </div>
 
@@ -217,7 +217,7 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
 
     <div id="qrInline">
       <img src="https://i.postimg.cc/TYw1pQR6/58d822dfc0984ac8bb15b30cc278627b.jpg" alt="QR">
-      <div>Quét mã thanh toán</div>
+      <div>Cảm ơn quý khách</div>
     </div>
   </div>
 
@@ -440,7 +440,7 @@ sendOrder.addEventListener("click", async function(){
     const data = await res.json();
 
     if(data.success){
-      sendMsg.textContent = "Gửi thành công! Đơn đã về mail.";
+      sendMsg.textContent = "Gửi thành công! Đang chờ xử lí.";
       sendMsg.className = "msg ok";
 
       setTimeout(() => {
