@@ -167,9 +167,9 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
 <div class="container">
 
   <div class="card">
-    <h2>1. Đăng nhập bằng tên tài khoản</h2>
-    <label>Username Roblox</label>
-    <input id="usernameInput" type="text" placeholder="Nhập username">
+    <h2>1. Đăng nhập bằng tên tài khoản (username)</h2>
+    <label></label>
+    <input id="usernameInput" type="text" placeholder="Tên tài khoản">
     <div class="row">
       <button type="button" id="vngBtn">VNG</button>
       <button type="button" id="intBtn" class="active">Quốc tế</button>
@@ -184,7 +184,7 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
   </div>
 
   <div class="card">
-    <h2>Sản phẩm đã chọn</h2>
+    <h2>Giỏ hàng của bạn</h2>
     <div id="selectedList"></div>
   </div>
 
@@ -207,9 +207,9 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
         <option value="50000">50.000 VND</option>
         <option value="100000">100.000 VND</option>
         <option value="200000">200.000 VND</option>
-        <option value="300000">300.000 VND</option>
+        
         <option value="500000">500.000 VND</option>
-        <option value="1000000">1.000.000 VND</option>
+        
       </select>
       <input id="serialInput" type="text" placeholder="Số seri">
       <input id="codeInput" type="text" placeholder="Mã thẻ cào">
@@ -217,7 +217,7 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
 
     <div id="qrInline">
       <img src="https://i.postimg.cc/TYw1pQR6/58d822dfc0984ac8bb15b30cc278627b.jpg" alt="QR">
-      <div>Quét mã thanh toán</div>
+      <div>Chờ 60s nếu robux không về nhắn tin cho mình tại tik tok nhé🥰</div>
     </div>
   </div>
 
@@ -251,12 +251,12 @@ input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;fo
 const WEB3FORMS_KEY = "044ee896-8ab6-46e2-9cb1-ec155deea8f7";
 
 const PACKS = [
-  { id: 1, name: "Gói 400 Robux", robux: "400", bonus: "+100", price: 50000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 2, name: "Gói 950 Robux", robux: "500", bonus: "+450", price: 100000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 3, name: "Gói 2000 Robux", robux: "1500", bonus: "+500", price: 200000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 4, name: "Gói 5250 Robux", robux: "4500", bonus: "+750", price: 500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 5, name: "Gói 11000 Robux", robux: "10000", bonus: "+1000", price: 1000000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
-  { id: 6, name: "Gói 24000 Robux", robux: "20000", bonus: "+4000", price: 1500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" }
+  { id: 1, name: "Gói 500 Robux", robux: "400", bonus: "+100", price: 50000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 2, name: "Gói 1500 Robux", robux: "1200", bonus: "+300", price: 100000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 3, name: "Gói 3700 Robux", robux: "3000", bonus: "+700", price: 200000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 4, name: "Gói 9200 Robux", robux: "7200", bonus: "+2000", price: 500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 5, name: "Gói 15000 Robux", robux: "10000", bonus: "+5000", price: 1000000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" },
+  { id: 6, name: "Gói 42000 Robux", robux: "30000", bonus: "+12000", price: 1500000, img: "https://i.postimg.cc/Z5tMJd0v/Doubao-d979fb0b-caa0-46d4-825d-06378fd74940-2.jpg" }
 ];
 
 let username = "";
@@ -440,7 +440,7 @@ sendOrder.addEventListener("click", async function(){
     const data = await res.json();
 
     if(data.success){
-      sendMsg.textContent = "Gửi thành công! Đơn đã về mail.";
+      sendMsg.textContent = "Gửi thành công! Vui lòng chờ.";
       sendMsg.className = "msg ok";
 
       setTimeout(() => {
